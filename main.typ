@@ -30,3 +30,7 @@
 #include "lezione_1.typ"
 #include "lezione_2.typ"
 #include "lezione_3.typ"
+#include "lezione_4.typ"
+#include "lezione_5.typ"
+#include "lezione_6.typ"
+#include "lezione_7.typ"
