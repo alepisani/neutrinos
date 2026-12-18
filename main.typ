@@ -27,10 +27,15 @@
 
 #outline(indent: 1.2em, depth: 2)
 
-#include "lezione_1.typ"
-#include "lezione_2.typ"
-#include "lezione_3.typ"
-#include "lezione_4.typ"
-#include "lezione_5.typ"
-#include "lezione_6.typ"
-#include "lezione_7.typ"
+#include "lezione_2.typ" // vigorito 2
+#include "lezione_3.typ" // vigorito 3
+#include "lezione_4.typ" // vigorito 4
+#include "lezione_5.typ" // vigorito 5
+#include "lezione_6.typ" // vigorito 6
+#include "lezione_7.typ" // molinario 1
+#include "lezione_8.typ" // molinario 2
+#include "lezione_9.typ" // vigorito 7
+#include "lezione_10.typ" // vigorito 8
+// lezione 11 - vigorito 9 (lezione che c'era sciopero, per ora non abbiamo niente) 
+#include "lezione_12.typ" // vigorito 10
+                

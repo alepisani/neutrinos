@@ -1,273 +1,267 @@
 #import "template.typ": corr, key, qa
 
 // =====================================================================
-= Lecture 2 — Neutrino particle physics
+= Lecture 1 — How to catch neutrinos, and the history of the neutrino
 // =====================================================================
 
-== Plan
+== Why neutrinos are so hard to catch
 
-The course continues with the basics of neutrino particle physics, needed to understand how neutrinos interact in a detector and how to use a detector to see them. The topics are:
+=== The solar neutrino flux
 
-+ *Neutrino particle physics* (interaction channels, helicity, nature of the neutrino);
-+ *Absolute neutrino mass*: direct measurements (e.g. in beta decay, as in the experiment of Fermi's idea, KATRIN) and indirect ones, using information from cosmology;
-+ *Flavour oscillations* in vacuum and in matter: the neutrino propagates from a source, where a weak interaction creates it, to a detector, where another weak interaction makes it appear or disappear; we need to know how its flavour changes during the propagation in empty space (e.g. Sun → Earth), in matter (e.g. the core of a supernova before the explosion, or in the Universe).
+All the neutrinos emitted by the Sun are, to a very good approximation, electron neutrinos, and the flux is very intense. The order of magnitude you should remember is
 
-== Recap of the Standard Model
+$ Phi_nu tilde 10^(12) thin "cm"^(-2) "s"^(-1) $
 
-Matter is made of *fermions*, particles with half-integer spin ($1 slash 2$): *leptons* and *quarks*. The force carriers are *bosons* with integer spin (1 for the gauge bosons).
+at the Earth, i.e. at a distance of one astronomical unit (1 AU $approx$ 150 million km) from the Sun.
 
 #corr[
-  "alpha spin value" → spin semi-intero ("half-spin"). "delta particle" → bosoni $W$. "the signal the particle" → la particella di Higgs.
+  A lezione il valore ricordato è $10^(12)$ cm$""^(-2)$ s$""^(-1)$ (è anche l'ordine di grandezza del picco nello spettro della slide "Neutrino spectra", dove però il flusso è differenziale). Il flusso totale di neutrini solari comunemente citato è circa $6 times 10^(10)$ cm$""^(-2)$ s$""^(-1)$ (dominato dai neutrini pp). Conviene verificare con il docente quale valore usare all'esame.
 ]
 
-*Bosons* (mediators of the interactions):
-
-- photon $gamma$: electromagnetic interaction; massless, neutral;
-- gluons $g$: strong interaction; massless, neutral (colour charge);
-- $W^(plus.minus)$ ($m approx 80.4$ GeV, charge $plus.minus 1$) and $Z^0$ ($m approx 91.2$ GeV, neutral): weak interaction;
-- the Higgs boson, a scalar (spin 0), responsible for the mass of the particles in the Standard Model.
-
-Gravity is included in the usual picture, but no unified theory of gravity with the other forces exists yet.
-
-*Fermions.* Each family has two quarks and a lepton doublet:
-
-#align(center)[
-  #table(
-    columns: (auto, auto, auto, auto),
-    align: center + horizon,
-    inset: 6pt,
-    stroke: 0.5pt + luma(150),
-    table.header([*Charge*], [*I*], [*II*], [*III*]),
-    [$+2 slash 3$], [$u$], [$c$], [$t$],
-    [$-1 slash 3$], [$d$], [$s$], [$b$],
-    [$0$], [$nu_e$], [$nu_mu$], [$nu_tau$],
-    [$-1$], [$e$], [$mu$], [$tau$],
-  )
-]
-
-Going from the first to the third family the mass increases. The *stable ordinary matter* is made of the first family ($u$, $d$, $e$). To observe the other families one needs processes of high energy in the centre of mass, which can be reached in an accelerator, or in cosmic-ray interactions in the atmosphere (cosmic rays: "the first accelerator facility, available for free": acceleration processes happen in the Universe). The unstable states are observed in cosmic rays and nuclear decays (e.g. the muon decay).
-
-Lifetimes: the muon is unstable, with mean lifetime $tau_mu approx 2.2$ #sym.mu\s. The tau is far more unstable: $tau_tau approx 3 times 10^(-13)$ s (slide), so it decays almost immediately.
+Solar neutrinos have energies ranging from about a hundred keV up to about ten MeV, which is low compared to other sources. They are relativistic particles, because the neutrino mass — which at the moment we do not know — is much smaller than the electron mass. They therefore travel from the Sun to the Earth at essentially the speed of light, $c approx 300 thin 000$ km/s, and take about eight minutes to arrive.
 
 #corr[
-  A lezione si dice che la vita media del tau è "three orders of magnitude lower, picoseconds": con $tau_tau approx 0.3$ ps e $tau_mu approx 2.2$ #sym.mu\s il rapporto è di circa 7 ordini di grandezza (la slide riporta $3 times 10^(-13)$ s).
+  La trascrizione riporta "a hundred thousand kilometers per second": la velocità della luce è circa 300 000 km/s (coerente con gli 8 minuti per 150 milioni di km). Le energie ("N, N, B" nella trascrizione) le ho ricostruite come "da centinaia di keV a ~10 MeV": confermale con la slide #emph[Neutrino energies] (1–100 MeV).
 ]
 
-=== Masses of the charged leptons
+=== How much material is needed to stop them?
 
-#align(center)[
-  #table(
-    columns: (auto, auto, auto),
-    align: center,
-    inset: 6pt,
-    stroke: 0.5pt + luma(150),
-    table.header([*Lepton*], [*Mass*], [*Charge*]),
-    [electron $e^-$], [0.511 MeV/$c^2$], [$-1$],
-    [muon $mu^-$], [105.7 MeV/$c^2$ ($approx$ 0.106 GeV)], [$-1$],
-    [tau $tau^-$], [1.777 GeV/$c^2$], [$-1$],
-  )
-]
+Suppose we want to stop all these neutrinos with a shield of lead. For a target with electron density $n_e$ and a cross section $sigma$ for scattering on electrons, the mean free path (the thickness needed to stop the beam) is
+
+$ lambda = 1/(n_e thin sigma), quad n_e = (N_A thin rho thin Z)/A $
+
+where $N_A$ is Avogadro's number, $rho$ the density, $Z$ the number of electrons per atom (or molecule) and $A$ the atomic (molecular) mass in g/mol. This is a very rough estimate: we assume that all the electrons can take part in the scattering, which is not true.
+
+For neutrino–electron scattering at 10 MeV the cross section is (slide)
+
+$ sigma tilde 10^(-43) thin "cm"^2 . $
+
+*Lead.* $Z = 82$, $A approx 207$, $rho = 11.3$ g/cm#super[3]:
+
+$ n_e approx (6.02 times 10^(23) dot 11.3 dot 82)/207 approx 2.7 times 10^(24) thin "cm"^(-3), $
+$ lambda approx 1/(2.7 times 10^(24) dot 10^(-43)) approx 4 times 10^(18) thin "cm" approx 4 thin "light years". $
 
 #corr[
-  In trascrizione: elettrone "0.5 nb" (MeV), muone "100 nb" (≈ 106 MeV), tau "1.6 g" (1.777 GeV, come da slide).
+  La trascrizione dà per il piombo "atomic mass 214" (che è il Pb-214, instabile, dell'esempio storico di Chadwick). Il piombo stabile ha $A approx 207$ (207.2). Densità 11.3 g/cm#super[3] (trascritto "11 grams"). Il risultato "of the order of four light years" detto a lezione coincide con il calcolo; più avanti nella trascrizione compare "7 light years", che è incoerente con il calcolo e con la slide ("several light years"): ho tenuto 4 anni luce.
 ]
 
-=== Hadrons: baryons and mesons
+This distance is enormously larger than the Sun–Earth distance (1 AU). Only a shield with a thickness of several light years would stop the solar neutrinos. This is what "elusive" means: neutrinos are highly penetrating.
 
-*Hadrons* (from the Greek _hadros_, "strong") are made of quarks and undergo the strong interaction, mediated by gluons (spin 1, massless, neutral). They are divided into:
+*Water.* The molecule is H#sub[2]O: $Z = 2 times 1 + 8 = 10$ electrons, molecular mass $A = 2 times 1 + 16 = 18$, density $rho = 1$ g/cm#super[3] (by definition):
 
-- *Baryons* (Greek _barys_, "heavy"): three quarks, half-integer spin. Examples: the proton $p = u u d$ (charge $2 slash 3 + 2 slash 3 - 1 slash 3 = +1$) and the neutron $n = u d d$; also $Lambda = u d s$, $Omega^- = s s s$ (spin $3 slash 2$). Antiparticles (e.g. $overline(p)$) have opposite charge and the same mass and spin.
-- *Mesons* (Greek _mesos_, "medium"): a quark–antiquark pair, integer spin, intermediate mass. Examples: $pi^+ = u overline(d)$, $K^- = s overline(u)$.
+$ n_e approx (6.02 times 10^(23) dot 1 dot 10)/18 approx 3.3 times 10^(23) thin "cm"^(-3), $
+$ lambda approx 3 times 10^(19) thin "cm" approx 30 thin "light years". $
 
 #corr[
-  "adrons came from the greek was a rosy" → ἁδρός ("hadros"), forte. "Baryons ... always spin 1/2" → spin semi-intero (1/2, 3/2, ...). I mesoni sono coppie quark–antiquark (nella slide "made of only 2 quarks"). La composizione del protone è stata corretta in $u u d$.
+  Nella trascrizione la massa molecolare dell'acqua è "16": è 18 (H#sub[2]O = 2·1 + 16). Il numero di elettroni equivalenti $Z = 10$ è corretto, e il risultato finale (~30 anni luce) quadra con $A = 18$.
 ]
 
-In the Standard Model all particles are Dirac particles: for each particle there is an antiparticle with the same spin and mass and opposite charge.
+This is the content of the famous statement by Bethe and Peierls (1934): "there is no way to observe a neutrino".
 
-*Leptons* (Greek _leptos_, "light") have half-integer spin and undergo only weak and electromagnetic interactions (neutrinos only weak). They come in three families, associated with the typical energy needed to observe them. Each charged lepton forms a *doublet* with its neutrino: in a weak process, whenever a charged lepton appears or disappears, the corresponding neutrino must appear or disappear to balance the lepton number.
+=== Signal-to-noise ratio
 
-== Lepton number and the muon decay
+From the point of view of detection, we usually refer to the signal-to-noise ratio: the ratio between the signal collected by the detector and the noise in the detector. The noise is the statistical fluctuation of the background, i.e. of events that do not come from the neutrino interaction but look the same in the detector. If $B$ is the number of background events, the fluctuation is Poissonian (approximately Gaussian):
 
-In the Standard Model the *lepton number of each family* is conserved in weak interactions. By convention, for the electron family:
-
-$ L_e = +1 "for" e^-, nu_e; quad L_e = -1 "for" e^+, overline(nu)_e . $
-
-The same holds for $L_mu$ and $L_tau$. The muon decays as
-
-$ mu^- -> e^- + overline(nu)_e + nu_mu , quad quad mu^+ -> e^+ + nu_e + overline(nu)_mu . $
-
-#key[
-  *$mu^-$ decay* — charge: $-1 -> -1$ (carried by $e^-$). $L_mu$: $+1 -> +1$ ($nu_mu$). $L_e$: $0 -> +1 - 1 = 0$ ($e^-$ with $L_e = +1$ plus $overline(nu)_e$ with $L_e = -1$).
-
-  *$mu^+$ decay* — charge: $+1 -> +1$ ($e^+$). $L_mu$: $-1 -> -1$ ($overline(nu)_mu$). $L_e$: $0 -> -1 + 1 = 0$ ($e^+$ plus $nu_e$).
-]
+$ sigma_B = sqrt(B), quad "so one needs" quad S/sqrt(B) gt.tilde 1 . $
 
 #corr[
-  Nella trascrizione ci sono diverse inversioni: "its electron number is plus one, and if you consider the corresponding anti-neutrino, your electron number is plus one" → per l'antineutrino il numero leptonico è $-1$. Nel decadimento del $mu^+$ "to balance the lepton number of this positron you need an electron" → serve un #emph[neutrino elettronico] $nu_e$, non un elettrone. Ho anche usato "numero leptonico" al posto di "electron number", che a lezione è usato per indicare il numero leptonico di famiglia.
+  "Quastonian fluctuation" nella trascrizione → fluttuazione poissoniana/gaussiana del fondo, che scala come $sqrt(B)$. Ho anche sostituito "two famous astronomer and astrophysics" con Bethe e Peierls, che sono fisici (cfr. slide).
 ]
 
-These processes are consistent in the weak interaction: they balance energy, charge and lepton number in each family.
+=== What a neutrino detector requires
 
-=== The decay law
+The number of detected events scales with the number of targets, i.e. with the mass (volume) of the detector, with the cross section and with the flux:
 
-For the decay of unstable particles or nuclei the number of particles decaying per unit time is proportional to the number present:
+$ N_"events" prop Phi_nu thin sigma thin N_"target" thin t_"exp" . $
 
-$ (d N)/(d t) = -lambda N quad ==> quad N(t) = N_0 thin e^(-t slash tau), quad tau = 1/lambda . $
+Hence, to detect neutrinos one needs (slide *"Elusive neutrinos require"*):
 
-After a time $t = tau$ the fraction of survivors is $e^(-1) approx 37%$, so about 63% of the initial particles have already decayed. The same law describes, for example, the attenuation of a flux of photons of fixed energy in matter.
+- *Big detectors* — the signal scales with the target mass.
+- *Maximal cross section* — among the many possible interactions of a neutrino with the detector matter, choose the one that maximises the probability. Cross sections differ by 5–6 orders of magnitude between channels (slide "How to catch them?").
+- *Big flux* — a very intense source. The Sun is the obvious case: the total energy emitted in neutrinos is huge, and even at 1 AU the flux is high. (Apart from cosmological relic neutrinos, which have the highest flux of all but a tiny energy, the Sun gives the highest flux in the neutrino spectrum of the slide.)
+- *Adequate shielding* from the main sources of noise.
+
+For comparison, the proton–proton cross section is $sigma_(p p) tilde 4 times 10^(-26)$ cm#super[2] (almost energy independent), so neutrino cross sections are at least 12 orders of magnitude smaller.
+
+== Sources of noise
+
+=== Natural radioactivity
+
+Natural radioactivity of the surrounding rocks (for example the uranium and thorium chains: #super[214]Bi, #super[208]Tl, #super[40]K, ...) produces neutrons and gamma rays that can generate, inside the detector, a signal similar to a neutrino interaction. The gamma ray is neutral, so it interacts inside the detector and gives a signal that can be confused with the one from a neutrino.
+
+The background can be reduced by a very large detector: one selects only the events coming from the inner part of the target (*fiducial volume*), shielded by the outer part of the detector. The effective volume is smaller, but the ground radioactivity component is reduced by a factor of at least 100. The slide shows the gamma spectrum measured in the halls of the Gran Sasso laboratory compared with the one measured inside the LVD (Large Volume Detector, one kiloton of liquid scintillator): the background is much lower inside.
 
 #corr[
-  A lezione: "almost 36%" e "64%": $e^(-1) = 0.368$ → 37% sopravvivono, 63% sono decaduti.
+  "SAS laboratory", "Grasasso-aborto" → Laboratori Nazionali del Gran Sasso (LNGS); "one kilo of liquidy scintillator" → LVD, un kilotone di scintillatore liquido (in accordo con il seguito: "one kiloton").
 ]
 
-=== Application: cosmic-ray muons underground
+#qa[Why do we cover the inner detector with other detector material, and not with lead or some other heavy material?]
 
-Cosmic rays interacting in the atmosphere produce a cascade of charged pions and kaons, very short-lived, that decay into muons. The mean lifetime $tau_mu = 2.2$ #sym.mu\s is the one measured with the muon *at rest*. Muons from cosmic rays have very high energies, of the order of $1$ TeV $gt.double$ $m_mu c^2 approx 106$ MeV. For a relativistic particle the lifetime in the laboratory frame is dilated by the Lorentz factor:
+Because of cost. A kiloton of liquid scintillator costs relatively little (of the order of one dollar per litre), whereas shielding such a volume with heavy elements would be extremely expensive. In general one uses a very cheap target in a very large volume and then restricts the active volume used for neutrino physics to the inner part. (We will discuss this further when we discuss the detectors.)
 
-$ gamma = 1/sqrt(1 - beta^2) = E/(m c^2), quad beta = v/c, quad tau_"lab" = gamma tau_mu . $
+=== Cosmic-ray muons
 
-- *Muon at rest, or non-relativistic* ($gamma tilde 1$): it decays after $tau_mu approx 2.2$ #sym.mu\s, travelling at most $c tau_mu approx 660$ m. Since muons are produced at some tens of km above the ground (about 20 km, according to the density of the atmosphere and the probability of the nuclear interaction), such a muon cannot reach a detector underground.
-- *Muon with $E tilde 1$ TeV*:
-
-$ gamma approx (1 thin "TeV")/(0.106 thin "GeV") approx 10^4, quad tau_"lab" approx 2.2 times 10^(-2) thin "s" = 22 thin "ms", quad L_"decay" approx gamma c tau_mu approx 6.6 times 10^3 thin "km". $
-
-  The decay length is much larger than the depth of the experiment, so these muons reach the detector and are a source of noise.
+The second big source of noise is cosmic rays. The Earth is constantly hit by a high flux of cosmic-ray particles (ionised nuclei) coming from every direction. They interact in the upper atmosphere, mostly with nitrogen, the most abundant component of air (78% nitrogen, 21% oxygen, plus other elements). The interaction produces secondary particles — mesons — which decay producing muons (and neutrinos). The muon component has a very high energy.
 
 #corr[
-  A lezione si dice che per $E tilde 1$ TeV il fattore di Lorentz è "dell'ordine di 10", e di conseguenza si parla di "22 microsecondi". Il rapporto $E slash (m c^2)$ per $E = 1$ TeV e $m c^2 = 106$ MeV è invece $tilde 10^4$, da cui $tau_"lab" tilde 22$ ms (e una lunghezza di decadimento di migliaia di km). La conclusione qualitativa (il muone arriva al rivelatore) non cambia. Ho anche corretto "one over one beta square" in $1 slash sqrt(1 - beta^2)$.
+  La trascrizione riporta "60% of oxygen": l'ossigeno nell'aria è circa il 21%.
 ]
 
-The higher the energy of the muon, the deeper it can penetrate: this is why, in the "deep–intensity" curve, the muon flux decreases with depth. Lower-energy muons are absorbed or decay before reaching the detector; only the high-energy tail survives (at Gran Sasso, 3.6 km w.e., see the remark on the mean energy in Lecture 1).
+Going deep underground, the flux of surviving muons is reduced by a factor that depends on the depth, measured in water-equivalent depth:
 
-== The fundamental interactions
+$ 10^3 thin "hg/cm"^2 = 10^5 thin "g/cm"^2 equiv 1 thin "km of water equivalent (km w.e.)". $
 
-The four fundamental interactions of the Standard Model (with gravity) are: gravitational, strong, weak and electromagnetic. Some are effective over *long distances* (gravity and electromagnetism) and some over *very short* ones (strong and weak).
+The Gran Sasso laboratory is at about 3.6 km w.e. of rock (density about 3 g/cm#super[3]). There the flux of cosmic-ray muons is reduced by a factor $tilde 10^6$ with respect to the surface (see the slide "Underground muon flux", world survey).
 
-#align(center)[
-  #table(
-    columns: (auto, auto, auto, auto),
-    align: center + horizon,
-    inset: 6pt,
-    stroke: 0.5pt + luma(150),
-    table.header([*Interaction*], [*Mediator*], [*Relative strength* \ (gravity = 1)], [*Range*]),
-    [Strong], [gluons], [$10^(38)$], [$tilde 10^(-15)$ m],
-    [Electromagnetic], [photon], [$10^(36)$], [$infinity$],
-    [Weak], [$W^(plus.minus), Z^0$], [$10^(33)$], [$tilde 10^(-18)$ m],
-    [Gravity], [graviton (hypothetical)], [$1$], [$infinity$],
-  )
-]
+Muons are a source of noise because they can interact or decay in the rock around the experiment and, through showers, produce neutrons and gamma rays — the typical noise for neutrino detection. The lower the residual muon flux, the lower the noise.
 
 #corr[
-  A lezione (e nella slide "Fundamental interactions") i range sono scritti in centimetri ("$10^(-15)$ cm", "$10^(-18)$"). Il raggio d'azione dell'interazione forte, paragonabile alla dimensione del nucleo, è $10^(-15)$ m (1 fm), e quello debole $10^(-18)$ m: ho scritto i metri.
+  A lezione si dice che l'energia media dei muoni a Gran Sasso è "dell'ordine di 1.2 TeV". Mi sembra sospetto: in letteratura l'energia media dei muoni #emph[sotto] il Gran Sasso è dell'ordine di 300 GeV, mentre è l'energia minima #emph[in superficie] per raggiungere quella profondità che è dell'ordine di 1 TeV. Controlla con il docente.
 ]
 
-The relative strengths are very different. The weak interaction, even if weaker than the strong and the electromagnetic one, is still enormously stronger than gravity.
+*Consequence:* a neutrino detector cannot be built on the surface: the signal, which scales with cross section and detector size, would be completely buried by the noise, even considering only its statistical fluctuation. Detectors must be built deep underground, at least one kilometre (reduction of the muon flux of order $10^4$ with respect to the surface), or deep in the sea, in a lake or in the ice, using water as a shield. Above this limit it is almost impossible to detect neutrino interactions. (This leads to engineering problems, of course.)
 
-Which particles feel which interactions:
+== Where we are
 
-- *Quarks*: all of them — they have mass, electric charge, colour and weak charge.
-- *Charged leptons* ($e$, $mu$, $tau$): electromagnetic and weak (and gravity).
-- *Neutrinos*: only the *weak* interaction (and gravity, if they have mass). This is why they are so elusive.
+We know a lot about neutrinos in astrophysics and we know almost everything about neutrino particle physics in the framework of the weak interaction, but some questions remain open — for example the absolute mass of the neutrino. To understand how the first neutrino detection was possible, let us review the history of the neutrino hypothesis, a pathway of almost 90 years, both theoretical (weak interaction) and experimental. It required very large efforts and produced many Nobel prizes, because the neutrino raised fundamental questions: some of its properties are well defined in the Standard Model, others break its rules.
 
-If neutrinos have mass — and we know from cosmology that a huge relic flux of cosmological neutrinos must exist — they also affect the evolution of the Universe through gravity; if they were massless, this would not be a problem.
+== Neutrino pre-history
 
-In summary: leptons ($e$, $nu$) are sensitive to the electromagnetic and weak interactions; hadrons ($p$, $n$) to the weak and strong ones.
-
-== Masses in the Standard Model and the neutrino species
-
-The up-to-date sketch of the Standard Model shows the three generations of fermions with their masses: the masses of the charged leptons and quarks are very well measured and increase from the first to the third generation. For neutrinos, instead, only *upper limits* on the absolute mass are available, coming from different measurement methods (see the next lectures). The slide reports:
-
-#align(center)[
-  #table(
-    columns: (auto, auto),
-    align: center,
-    inset: 6pt,
-    stroke: 0.5pt + luma(150),
-    table.header([*Neutrino*], [*Upper limit (slide)*]),
-    [$nu_e$], [$< 1$ eV],
-    [$nu_mu$], [$< 0.17$ MeV],
-    [$nu_tau$], [$< 18.2$ MeV],
-  )
-]
+- *1896, Becquerel*: discovery of radioactivity (emission of rays that blacken a photographic plate).
+- *1899, Rutherford*: alpha particles (ionised helium) and beta particles (electrons) are identified as by-products of nuclear disintegration.
+- *1914, Chadwick*: the beta-decay spectrum of #super[214]Pb (Radium B) is *continuous*.
 
 #corr[
-  Nella slide "Standard Model" della panoramica ($nu_e < 1 times 10^(-8)$ GeV, cioè 10 eV) e in quella "Up-to-date sketch" ($nu_e < 1$ eV) i limiti differiscono; ho riportato quelli della slide "Up-To-Date Sketch" (slide 8 della Lezione 2). I limiti recenti da KATRIN sono $m_nu < 0.8$ eV (90% CL).
+  Nella trascrizione i nomi sono molto distorti ("beccarella", "Chekhov", "J3", "Rines"...): Becquerel, Chadwick. Il passaggio "decay of lead to protein instead of the 4.07, which is the stable isotope of the electron" è ricostruito dalla slide: lo spettro beta del Pb-214 (instabile, "Radium B"; Bi-214 = Radium C, Bi-210 = Radium E). Nella nomenclatura storica ogni elemento radioattivo aveva una lettera diversa per distinguerli.
 ]
 
-*How many neutrino species are there?* In ordinary and unstable matter we observe at least *three active* species ($nu_e$, $nu_mu$, $nu_tau$), each in a doublet with the corresponding charged lepton. But there may also be *sterile* neutrinos: Dirac particles that do not take part in the weak interaction but do participate in the energy balance of processes, and would therefore affect the results of the experiments.
+Beta decay was described as the transformation of a nucleus $(A, Z)$ into a nucleus with the same $A$ and charge increased by one, with the emission of an electron:
 
-*Dirac or Majorana?* In the Standard Model all fermions are Dirac particles, with distinct particle and antiparticle. For the neutrino there are two possibilities:
+$ (A, Z) -> (A, Z+1) + e^- . $
 
-- *Dirac neutrino*: particle and antiparticle are different particles ($nu != overline(nu)$), as for the electron and the positron (same mass and spin, opposite charge); lepton number is conserved.
-- *Majorana neutrino*: particle and antiparticle are the same particle ($nu = overline(nu)$), appearing with two different helicity states; lepton number is not conserved ($Delta L = plus.minus 2$).
+Inside the nucleus, a neutron decays into a proton and an electron. At that time this was the only expected change, and the standard paradigm was that the emitted particles must already belong to the decaying nucleus.
 
-At present this question is not settled. We know that neutrinos have mass (otherwise oscillations would not occur), but not how large it is.
+For a *two-body final state*, energy–momentum conservation fixes the energy of the electron to the difference in energy between the initial and final nuclei (the $Q$-value): the electron should have a *unique energy*, i.e. one should see a *line* (broadened only by the detector resolution). Chadwick instead observed a *continuous* spectrum, incompatible with a two-body decay. For about 15 years the result was not believed: one could suspect the resolution, or the ability to measure the total energy released; and it contradicted the energy–momentum conservation. Whatever the detector, one never sees an ideal line, but a line with a finite dispersion — this was the argument used against the continuous spectrum.
 
-== Neutrino interaction channels
+=== Ellis and Wooster (1927)
 
-Neutrino interactions in the Standard Model are mediated by the weak bosons, discovered by Rubbia and van der Meer's experiments at CERN (1983): the $W^(plus.minus)$ (charged) and $Z^0$ (neutral).
+Thirteen years later, Ellis and Wooster repeated the measurement with a calorimetric method on #super[210]Bi (Radium E) — the original paper is on the Moodle page. The decay chain is
+
+$ ""^210 "Bi" -> ""^210 "Po" + e^- + dots quad (t_(1 slash 2) = 5 thin "days", "beta decay"), $
+$ ""^210 "Po" -> ""^206 "Pb" + alpha quad (t_(1 slash 2) = 140 thin "days", "alpha decay"). $
+
+The number of residual nuclei follows the decay law
+
+$ N(t) = N_0 thin e^(-t slash tau), $
+
+where $tau$ is the mean lifetime. They placed a quantity of bismuth in a calorimeter and measured the heating effect (an electric potential proportional to the heating of the system), which gets contributions from both the beta and the alpha decays. At the start the heating is dominated by the beta decay of bismuth (short lifetime); later only the residual component from the polonium alpha decay (much longer lifetime) remains. Fitting the two components, they could separate the beta contribution.
 
 #corr[
-  "Rubia demonstrated the variapenous experiment in the EPS" → Rubbia (e van der Meer) al CERN, SPS (1983), scoperta dei bosoni $W$ e $Z$.
+  A lezione "alpha lifetime" è usato impropriamente nella formula del decadimento: $tau$ è la vita media. Il "polonium 2010" della trascrizione è Po-210. Inoltre le emivite (5 e 140 giorni) sono dalla slide; la vita media è $tau = t_(1 slash 2) \/ ln 2$.
 ]
 
-*Neutral current (NC)*: mediated by the $Z^0$.
+Result: the *mean energy* of the electron spectrum ($approx$ 0.35 MeV) is much smaller than the *end point* of the spectrum ($approx$ 1 MeV), which corresponds to the full energy balance between the initial nucleus (Bi) and the final state (Po). Only the tail of the spectrum reaches the energy expected for a two-body decay. For the first time this was a precise, direct proof that Chadwick's 1914 observation was right: the spectrum is continuous, and a continuous spectrum cannot be reconciled with a two-body decay of the neutron inside the nucleus. *Where is the missing energy gone?*
 
-$ nu_l + (e^-, q) -> nu_l + (e^-, q) quad (l = e, mu, tau) . $
+== The neutrino postulate (Pauli, 1930)
 
-Since the $Z^0$ has no charge, there is no exchange of charge: the neutrino keeps its identity, and only energy and momentum (the four-momentum) are exchanged between the neutrino and the target (electron or quark). All three neutrino flavours can interact this way.
+The first solution was proposed by Wolfgang Pauli in an open letter, dated Zürich, 4 December 1930, addressed to "the radioactive ladies and gentlemen" gathered in Tübingen (the letter is on Moodle, in German and translated). To reconcile the beta-decay anomaly one could either:
 
-*Charged current (CC)*: mediated by the $W^(plus.minus)$. The neutrino disappears and the corresponding charged lepton appears:
++ give up *event-by-event energy conservation* (energy conserved only on average), or
++ assume that another *very penetrating particle* is emitted together with the electron, carrying away the missing energy, which we cannot see.
 
-$ nu_l + n -> l^- + p , quad quad overline(nu)_l + p -> l^+ + n . $
+Pauli chose the second. He called the new particle the "neutron" and gave its properties:
 
-A charge is exchanged. The *flavour and the charge of the outgoing lepton tag the neutrino type*: an outgoing $e^-$ means the interacting particle was a $nu_e$; an outgoing $e^+$ means an $overline(nu)_e$; and in the same way for $mu$ and $tau$.
-
-=== The $W$ decays
-
-The $W$ decays follow from conservation of charge and of lepton number in each family (the $W$ has $L = 0$, so the products must have total $L = 0$):
-
-$ W^+ -> e^+ + nu_e, quad W^+ -> mu^+ + nu_mu, quad W^+ -> tau^+ + nu_tau, $
-$ W^- -> e^- + overline(nu)_e, quad W^- -> mu^- + overline(nu)_mu, quad W^- -> tau^- + overline(nu)_tau . $
-
-For example, in $W^+ -> e^+ + nu_e$: $L_e = 0$ before; after, the positron has $L_e = -1$, so a neutrino with $L_e = +1$ is needed, i.e. $nu_e$. The same logic holds for the other families.
-
-=== Example: the inverse beta decay
-
-#qa[Is the IBD $overline(nu)_e + p -> n + e^+$ a neutral-current or a charged-current process?]
-
-*Charged current*. The particle identity is not preserved (a neutrino disappears and a positron appears; a proton becomes a neutron), so a $Z^0$ cannot be involved, and a charged boson must be exchanged. Since a *positron* is produced, the boson is a *$W^+$*. At the quark level the $W^+$ converts an up quark into a down quark, $u -> d$: the proton ($u u d$) becomes a neutron ($u d d$) and a positron is emitted to balance the charge. Even without knowing the source, the appearance of a positron tells that the neutrino involved was an electron antineutrino.
-
-== Neutrino spin and helicity
-
-We know that neutrinos are fermions (half-integer spin, as postulated by Pauli and as follows from the beta-decay theory) and that — from experiments of the late 1950s that we will discuss — *neutrinos are left-handed only* (and antineutrinos right-handed).
+- *Electrically neutral* (charge conservation: no charge before the decay, so the electron carries all of it). If it were charged we would see its ionisation; it must interact very weakly — it is produced in the decay (weak interaction) and then disappears.
+- *Spin 1/2*, to preserve angular-momentum conservation (the electron already has spin 1/2) and to rescue the statistics of nuclei such as #super[14]N and #super[6]Li.
+- It does *not travel at the speed of light*; its *mass* "of the same order of magnitude as the electron mass and in any case not larger than 0.01 proton masses". Reason: a large mass would change the energy balance, shifting the end point and changing the shape of the spectrum near it compared with the one observed. This is the first upper limit on the neutrino mass.
+- He estimated a penetrating power about 10 times that of a $gamma$ ray.
 
 #corr[
-  A lezione "we have an integer spin" riferito al neutrino: è semi-intero. Inoltre "in the 60s" e "1557" nella trascrizione: gli esperimenti di Wu (violazione della parità, 1957) e di Goldhaber (elicità del neutrino, 1958) sono della fine degli anni '50 (come da slide).
+  Nella trascrizione la particella di Pauli è chiamata "neutral": il nome scelto da Pauli era "neutron" (il vero neutrone fu scoperto da Chadwick nel 1932, due anni dopo, ed è per questo che Fermi coniò poi "neutrino").
 ]
 
-=== Helicity
+Today we know the nucleus is made of protons and neutrons; the neutron is made of two down and one up quark, and has a mass of the order of the proton mass, but it is neutral. At that time, however, only protons and electrons were known inside the nucleus. In modern terms, what happens in $beta$ decay is that a neutron (not balanced by protons in the unstable nucleus) decays:
 
-Imagine a spinning body moving with momentum $arrow(p)$ in some direction. We can associate a spin (angular momentum) to it. If the projection of the spin along the direction of motion is *antiparallel* to the momentum, the particle is *left-handed*; if it is *parallel*, it is *right-handed* (right-hand rule). The *helicity* is the projection of the spin along the direction of motion:
+$ n -> p + e^- + overline(nu)_e . $
 
-$ h = (arrow(S) dot arrow(p))/(|arrow(S)| thin |arrow(p)|), quad h = -1 "(left-handed)", quad h = +1 "(right-handed)". $
+== Fermi's theory of beta decay (1933–1934)
 
-In the Standard Model electrons can have both helicities. This is *not* true for neutrinos, and it is not an hypothesis: it follows from two experiments (Wu 1957 and Goldhaber 1958), which will be discussed in the next lecture. The spin is just an intrinsic angular momentum, a quantum number of the particle.
-
-=== Parity and reference frames
-
-*Parity* is the symmetry under space inversion (the "mirror world"). Under parity the momentum changes sign while the spin (an axial vector) does not, so a left-handed particle becomes right-handed in the mirror world.
-
-A similar effect appears when changing the reference frame: for a particle with mass $m > 0$, moving at speed $v$, an observer moving in the same direction with speed $V > v$ sees the particle moving in the opposite direction, while the spin is unchanged: the helicity flips. The helicity of a massive particle is therefore frame dependent.
-
-If instead the neutrino is *massless*, it moves at the speed of light and there is no reference frame in which one can overtake it: its helicity is the same for all observers. A massless neutrino can thus have only one helicity type (left or right): neutrinos are *chiral particles*, and the left-handed and right-handed states are two truly different possibilities.
-
-We now know that the neutrino has a mass, but nevertheless it remains true that only left-handed neutrinos (and right-handed antineutrinos) take part in the weak interaction — a fact that comes from the experiments of *Wu* (1957, parity violation in the $beta$ decay of #super[60]Co) and *Goldhaber* (1958, helicity of the neutrino in the decay of #super[152]Eu), which will be discussed next time.
+Fermi's papers: _Ricerca Scientifica_ 4 (1933) 491; _Il Nuovo Cimento_ 11 (1934) 1 (in Italian); _Zeitschrift für Physik_ 88 (1934) 161 (in German). The paper was rejected by _Nature_ in 1933 (also for political reasons) and was published in _Nature_ only later, after Fermi had received the Nobel Prize for the work on thermal neutrons (republished 16 January 1939 according to the slide).
 
 #corr[
-  L'ultima parte della trascrizione è molto frammentaria ("The one with this associated with the observation of the parity violation of the interaction in the 1557, and the one, which is the condoval experiment, in the future, the"): l'ho completata con il contenuto delle slide (Wu 1957 e Goldhaber 1958). Il docente cita anche un breve articolo di uno studente, caricato su Moodle, che spiega bene questi concetti di elicità e parità.
+  "Conocimento" nella trascrizione → _Il Nuovo Cimento_. La data del rifiuto da parte di Nature è "1933" ("93" nella trascrizione).
 ]
 
-#v(1cm)
-#align(center)[#text(size: 9pt, fill: luma(120))[— End of the transcribed part —]]
+Fermi proposed the name *neutrino* ("small neutron" in Italian) at the Solvay conference in Brussels (1933). The old name could not be used any more since the neutron discovered by Chadwick has a mass comparable with the proton, while the missing particle must have a mass less than about 1% of the proton mass. The suffix _-ino_ in Italian indicates something small.
+
+These papers contain the *theory of beta decay* — the foundation of the weak interaction. In the abstract Fermi writes that the emission of electrons and neutrinos from a nucleus in $beta$ decay is treated with a procedure similar to the theory of radiation used for the emission of a quantum of light by an excited atom. This breaks the classical paradigm: just as the photon in a gamma transition does not exist in the nucleus before the decay but is created in the transition between an excited state and a more stable state, the electron and the neutrino are created at the moment of the decay.
+
+=== The neutrino mass in Fermi's theory
+
+The shape of the spectrum near the end point $E_0$ depends on the neutrino mass $mu$: the closer similarity with the experimental curves is obtained for $mu = 0$ (slide). Fermi concluded that the neutrino mass is zero or, in any case, small compared with the electron mass; the same conclusion was reached independently by F. Perrin (_Comptes Rendus_ 197 (1933) 1625). The best indication we have today is that the mass is a tiny fraction of an eV, so small that it was, in principle, undetectable by those measurements.
+
+#corr[
+  "the mass is the fraction of the whole model" → "una frazione di eV" (la frase successiva dice che oggi sappiamo che la massa è diversa da zero, "altrimenti non si osserverebbe l'oscillazione"). I nomi "Ernst-Gussner", "Sotterrain" nella trascrizione sono distorsioni (si tratta di Perrin, come da slide).
+]
+
+We know today that the neutrino mass is different from zero, otherwise oscillations could not be observed, but we have no direct measurement of its absolute value yet.
+
+=== Byproducts of Fermi's theory
+
+With Fermi's theory one can compute rates and cross sections for processes of neutrino production and detection:
+
+- *Free neutron decay*: $n -> p + e^- + overline(nu)_e$
+- *Nuclear beta decay*, e.g. $""^14 "C" -> ""^14 "N" + e^- + overline(nu)_e$
+- *Inverse beta decay* (IBD): $overline(nu)_e + p -> n + e^+$
+
+#corr[
+  Nella trascrizione "carbon 15": la slide riporta il carbonio-14 ($#super[14]_6 "C" -> #super[14]_7 "N"$).
+]
+
+The IBD conserves lepton number (an antilepton $e^+$ with $L = -1$ in the final state balances the antineutrino with $L = -1$ in the initial state) and charge (proton $+1$ → positron $+1$). It has an energy *threshold*, determined by the mass difference between the final state (neutron + positron) and the initial proton:
+
+$ E_nu^"th" = ((m_n + m_e)^2 - m_p^2)/(2 m_p) approx 1.8 thin "MeV". $
+
+#corr[
+  La formula della soglia è un'aggiunta mia (la trascrizione dice solo "a threshold, a minimal energy which is the difference in mass..."). Il valore 1.8 MeV è quello standard per l'IBD su protone fermo.
+]
+
+For $E_nu tilde$ 2–3 MeV the cross section is of order $10^(-44)$ cm#super[2] (Bethe and Peierls, _Nature_ 133 (1934) 532: "it is therefore absolutely impossible to observe processes of this kind with the neutrinos created in nuclear transformations"). Today we know the scale of the cross section precisely: $tilde 10^(-43)$ cm#super[2]; Fermi's theory already gave it in 1934. With this cross section, the conclusion in 1934 was that detection was impossible. But "never say never": the cross section is small, but it can be balanced by a very large target, a very intense flux, and a smart handling of the noise.
+
+== Never say never: Cowan and Reines
+
+The IBD was exploited about 20 years later by Frederick Reines and Clyde Cowan. In 1951 they started a project with a "large" detector — "large" is always relative to the time: here about 1 m#super[3] ($approx$ 1400 l) — filled with *liquid scintillator*. The liquid scintillator was discovered in 1949–50: the interaction of a particle produces ionisation, the ionisation produces light, and the light is collected with photomultipliers (also a recent invention at the time).
+
+#corr[
+  La trascrizione dice che il liquido scintillatore fu scoperto "in the 40s": la slide dà 1949–50. "Few kilotons" nella trascrizione si riferisce probabilmente al fatto che oggi i rivelatori sono di kilotoni; il rivelatore di Reines e Cowan era di circa 1 m#super[3] (~1400 l).
+]
+
+Key ideas:
+
+- Look for the *delayed coincidence* of two signals: the *positron* (prompt, with its annihilation) and the *neutron* (captured with a delay) — this drastically reduces the background.
+- A very powerful source is needed. Reines, who belonged to the theory group of the Manhattan project at Los Alamos, computed the neutrino flux from an *atomic bomb*, where an uncontrolled fission of fissile elements takes place: about 6 antineutrinos per fission, with a huge number of fissions in a short time. One can instead use a *nuclear power reactor*, with controlled fission: the flux is $tilde 10^3$–$10^4$ times lower, but acquisition can last much longer. One can balance the signal either with a very intense flux for a short time or a lower flux for a long time.
+- *1956*: Cowan and Reines detect antineutrinos from the Savannah River nuclear plant: the first *reactor neutrino experiment*, and the first detection of the electron antineutrino. Nobel prize to Reines in *1995*.
+
+#corr[
+  "3D lines and prime covan", "Rines", "hyacinth element" → Reines e Cowan, elementi fissili. "On average six neutrino per each disintegration" è per ogni #emph[fissione] (circa 6 $overline(nu)_e$ per fissione). "Nobel in 1895" → 1995.
+]
+
+== Muon and tau neutrinos
+
+After the electron neutrino come the neutrinos connected to the second and third lepton families: $nu_mu$ (with the muon) and $nu_tau$ (with the tau), completing the three of the Standard Model.
+
+- *Muon neutrino*: proposed theoretically in 1942 (Sakata and Inoue); detected in 1962 at Brookhaven (Lederman, Schwartz, Steinberger et al.), using the first accelerator neutrino beam.
+- *Tau neutrino*: needs a very powerful accelerator, able to produce particles whose decay yields taus. First direct observation: DONUT at Fermilab (2000). In 2015 OPERA, in the CNGS beam from CERN to Gran Sasso, observed tau neutrinos from oscillation, confirming the earlier measurement.
+
+#corr[
+  "the new neutrino... connected to the male new" = $nu_mu$ legato al muone; "tau neutrino connected to the top" → connesso al #emph[tau], non al quark top. Il "1942" per $nu_mu$ è la proposta teorica (slide), non la rivelazione (1962).
+]
+
+== Neutrino Nobel prizes
+
+- *1988* — Lederman, Schwartz, Steinberger: neutrino beam method and doublet structure of the leptons through the discovery of the muon neutrino (1962). _(This was the first Nobel prize for neutrino discoveries.)_
+- *1995* — Reines: detection of the electron neutrino (1956).
+- *2002* — Davis (1960s) and Koshiba (1980s): pioneering contributions to astrophysics, in particular the detection of cosmic neutrinos (the Sun and supernova SN 1987A).
+- *2015* — Kajita and McDonald: discovery of neutrino oscillations, which shows that neutrinos have mass (1998, 2002).
+- *And next?* Probably the measurement of the absolute neutrino mass, which at the moment is not yet known.
+

@@ -1,334 +1,327 @@
 #import "template.typ": corr, key, qa
 
 // =====================================================================
-= Lecture 5 — Three-flavour oscillations, mass ordering, sterile neutrinos; the Reines–Cowan experiment (part 1)
+= Lecture 4 — Neutrino oscillations: vacuum formula, regimes, matter effects, three-flavour scheme
 // =====================================================================
 
 #corr[
-  La trascrizione parte con una frase non pertinente ("first press conference...") e contiene parecchie frasi interrotte, soprattutto nella discussione su neutrini sterili e modello di Dirac, e nella descrizione dell'apparato. Dove il senso è chiaro dalle slide o dal contesto l'ho ricostruito e segnalato. Le slide sono quelle della Lezione 4; la trascrizione termina *prima* dei risultati dell'esperimento di Savannah River (che il docente rimanda alla prossima lezione), quindi non li riporto.
+  La trascrizione contiene alcune frasi iniziali non pertinenti ("Thank you", "the oscillation of the meter in the interior") e diversi passaggi dettati alla lavagna con segni e simboli confusi (in particolare la derivazione di $P$). Ho ricostruito la derivazione completa e i numeri usando le slide (*Neutrino Oscillation Probability*, *Oscillation Regimes*, *MSW Effect*, *The Standard 3 Neutrino Mixing*, ...). La trascrizione termina prima delle slide sulla gerarchia di massa, i neutrini sterili e l'esperimento di Reines e Cowan: non sono incluse.
 ]
 
-== Recap: the three-flavour scheme and the antineutrino sector
+== Recap: from two to three flavours
 
-In the *standard three-flavour mixing* the three flavour states $nu_e, nu_mu, nu_tau$ are linear combinations of the three mass eigenstates through a $3 times 3$ unitary matrix $U$. Once we know the oscillation properties in the *neutrino* sector (that is, we know the matrix and the mass differences), we can go to the *antineutrino* sector simply by replacing the unitary matrix with its *complex conjugate* $U -> U^*$.
+In nature there are *three* weak-interaction (flavour) eigenstates, $nu_e$, $nu_mu$, $nu_tau$, each in a doublet with the corresponding charged lepton. They are linked to *three* mass eigenstates $nu_1, nu_2, nu_3$, which are the eigenstates of the Hamiltonian describing the propagation. In general the flavour states are related to the mass states by a $3 times 3$ unitary matrix.
 
-This works because, in the standard weak-interaction model, the neutrino is only *left-handed* (helicity $-1$), while the antineutrino is only *right-handed* (helicity $+1$). One goes from a left-handed neutrino to a right-handed antineutrino with the *CP transformation*:
+Last time we considered a simplified *two-flavour* case, which is a good approximation in many situations: the third mass eigenstate is identified with $nu_tau$, $nu_3 = nu_tau$, while $nu_e$ and $nu_mu$ are linear combinations of $nu_1$ and $nu_2$ through a $2 times 2$ unitary matrix, defined by a single parameter, the *mixing angle* $theta$, which gives the projection of each flavour on $nu_1$ and $nu_2$:
 
-- *Parity* (P) is the transformation of space: it flips the momentum of the particle (while the spin is unchanged), so it maps a left-handed neutrino into a right-handed neutrino, a state that does not exist in the Standard Model (as shown by the experiments of Wu and Goldhaber);
-- *Charge conjugation* (C) flips the charge, i.e. maps the particle into its antiparticle.
+$ vec(nu_e, nu_mu) = mat(cos theta, sin theta; -sin theta, cos theta) vec(nu_1, nu_2) . $
 
-Applying P and C together, a left-handed neutrino is mapped into a right-handed antineutrino, which exists. So, starting from the matrix $U$ and taking its complex conjugate, one immediately gets the transition probabilities for any antineutrino flavour into any other: the matrix elements are the same up to complex conjugation, and the phase factor depends on the mass differences.
+The physical meaning of the propagation (Maki–Nakagawa–Sakata, 1962) is an *interference* between the two waves associated with the mass eigenstates. If a source emits $nu_mu$, at a distance $L$ the detector sees the effect of the interference between the two waves: the probability to find a given flavour depends on the distance.
+
+Since the neutrino is produced with a known energy $E$, the two mass eigenstates have the *same energy*; if their masses differ, their *momenta* differ, so the two waves have a different phase velocity (frequency), and the relative phase grows with the distance travelled.
 
 #corr[
-  A lezione "the mirror transformation is the big transformation... CD-near" è confuso: si parla della trasformazione CP (la trascrizione dice "C-beat"/"CD-near"). Ho riscritto il ragionamento: P da solo mappa $nu_L$ in $nu_R$ (inesistente), C mappa $nu$ in $overline(nu)$, CP mappa $nu_L$ in $overline(nu)_R$ (esistente).
+  Nei primi minuti la trascrizione parla di "standard two-level mixing": è il mixing a due sapori. "Machi and Sakata" → Maki, Nakagawa e Sakata (1962).
 ]
 
-== How the mixing parameters were measured (historical order)
+== The case of equal masses: no oscillation
 
-Historically the matrix was not measured all at once, but through three kinds of experiments, each described to a good approximation by a *two-flavour* mixing (one of the three $2 times 2$ rotations in the product that defines $U$, each with one element on the diagonal equal to 1):
+Neutrinos in the cases of interest are *ultra-relativistic*: their energy is much larger than their mass (reactor neutrinos: a few MeV; solar neutrinos: from about 100 keV to a few tens of MeV; atmospheric: GeV; supernova: 10–20 MeV; while $m_nu lt.tilde 1$ eV). Then the momentum of each mass eigenstate can be expanded in the small quantity $m c^2 slash E$:
 
-- *Solar neutrinos.* Electron neutrinos produced in the Sun are not seen "as such" in the detector: what is observed is the *disappearance* of a fraction of the $nu_e$ flux produced in the Sun. Described by $theta_12$ and $Delta m_21^2$.
-- *Atmospheric neutrinos.* Detectors underground, underwater or under ice (e.g. Super-Kamiokande, IceCube) measure the flux of neutrinos produced in the atmosphere. Neutrinos coming from the opposite side of the Earth cross the whole *Earth diameter* before reaching the detector, while those from above cross only the atmosphere. At fixed energy the flux from the two directions would be the same without oscillation, but for the oscillation, since for a given $theta$ and $Delta m^2$ the transition probability depends on the path length. One finds that $nu_mu$ *disappear* (oscillating into $nu_tau$, which are not seen in the detector). Described by $theta_23$ and $Delta m_32^2$.
-- *Reactor and accelerator experiments.* In a reactor, the unstable fission fragments of uranium decay by beta decay and produce a large flux of $overline(nu)_e$. Travelling from the core to the detector, a fraction of them *disappears*: the effect is proportional to the total flux. Described by $theta_13$ (and $Delta m_31^2$).
+$ p_i = (1/c) sqrt(E^2 - m_i^2 c^4) approx E/c - (m_i^2 c^3)/(2 E) + dots $
+
+(higher-order terms are negligible).
+
+*If $m_1 = m_2$* (or if both masses are zero), then $p_1 = p_2 = p$ and the common phase factors out:
+
+$ nu_mu (L) = e^(-i p L slash ħ) (-sin theta thin nu_1 + cos theta thin nu_2) = e^(-i p L slash ħ) thin nu_mu (0) . $
+
+The modulus squared of the phase is 1, so at any distance the probability to find $nu_mu$ is 1: the flavour is preserved and *there is no oscillation*. For example, an electron-neutrino source (like the Sun) and a detector sensitive only to $nu_e$: if the two masses were equal, there would be no loss of $nu_e$ between source and detector.
+
+*If $m_1 != m_2$*, then $p_1 != p_2$ and the two waves propagate with different frequencies, so the neutrino state at distance $L$ differs from the initial one.
+
+This holds for all sources with $E gt.double m_nu$: reactor neutrinos (a few MeV, from the beta decays of fission products), solar neutrinos (produced by fusion), atmospheric neutrinos (from the decay of secondary mesons of the cosmic-ray showers), and supernova neutrinos (from the gravitational collapse of a massive star).
 
 #corr[
-  A lezione i rivelatori atmosferici sono chiamati "the experiment of the test of a thousand" (→ probabilmente Super-Kamiokande, e IceCube per il ghiaccio: "under ice"). Ho scritto i due esempi più naturali; il docente cita solo "underground, underwater, under ice".
+  La trascrizione dice "in the most important case the neutrino energy is the order of ADD" (→ MeV–GeV, cioè $E gt.double m_nu c^2$) e "the K produce new..." (decadimenti dei mesoni $pi$ e $K$ che producono $mu$ e $nu_mu$): ho riscritto in forma leggibile. Il $c$ che a lezione era "dimenticato" nella formula è stato reinserito.
 ]
 
-*CP violation.* The antineutrino channel is related to the neutrino one through $U -> U^*$, *provided CP is conserved*. If one can observe at the same time the neutrino and antineutrino fluxes and, after the propagation from the source to the detector, finds a *difference* between the two channels, then CP is violated. The CP-violating effect is encoded in a *phase* $delta$ of the matrix, appearing in the reactor sector. If $delta = 0$ the two channels are equivalent; if $delta != 0$ one expects a difference between them.
+== Derivation of the oscillation probability (two flavours)
 
-*Number of parameters.* In the standard three-flavour case the oscillation parameters are:
+Start from the muon-neutrino state at distance $L$ (each mass eigenstate acquires the phase $e^(-i p_i L slash ħ)$, which replaces the time evolution since $L = c t$):
 
-- *3 mixing angles*: $theta_12$ (solar), $theta_23$ (atmospheric), $theta_13$ (reactor, observed very recently);
-- possibly *1 Dirac CP phase* $delta$, which at first approximation is expected to be small (or zero): at the moment we have no real evidence of CP violation in the lepton sector, only some inconsistencies in the general framework of the data;
-- *2 independent squared-mass differences*.
+$ nu_mu (L) = -sin theta thin e^(-i p_1 L slash ħ) thin nu_1 + cos theta thin e^(-i p_2 L slash ħ) thin nu_2 . $
 
-Why only two independent mass differences? Since the three flavours are linear combinations of three mass eigenstates with masses $m_1, m_2, m_3$ (which, as we know from nuclear physics, accelerators and cosmology, are less than a fraction of an eV), we can define
+We want the probability that this neutrino is detected as $nu_e$, i.e. the squared modulus of its projection on
 
-$ Delta m_21^2 = m_2^2 - m_1^2 , quad Delta m_32^2 = m_3^2 - m_2^2 , quad Delta m_31^2 = Delta m_32^2 + Delta m_21^2 , $
+$ nu_e = cos theta thin nu_1 + sin theta thin nu_2 . $
 
-and the third difference is a consequence of the other two.
+Since $nu_1$ and $nu_2$ form an *orthonormal basis*, $⟨ nu_1 | nu_2 ⟩ = 0$ and $⟨ nu_i | nu_i ⟩ = 1$, so only the terms with equal index survive:
+
+$ A(nu_mu -> nu_e) = ⟨ nu_e | nu_mu (L) ⟩ = -sin theta cos theta thin e^(-i p_1 L slash ħ) + sin theta cos theta thin e^(-i p_2 L slash ħ) . $
+
+Factorising the common phase $e^(-i p_1 L slash ħ)$ (whose modulus is 1) and defining the relative phase $phi = (p_2 - p_1) L slash ħ$:
+
+$ P(nu_mu -> nu_e) = |A|^2 = sin^2 theta cos^2 theta thin |1 - e^(-i phi)|^2 . $
+
+The modulus squared is $(1 - e^(-i phi))(1 - e^(+i phi)) = 2 - e^(i phi) - e^(-i phi) = 2 - 2 cos phi$, using $e^(i phi) = cos phi + i sin phi$. Then, using $4 sin^2 theta cos^2 theta = sin^2 2 theta$ and $1 - cos phi = 2 sin^2 (phi slash 2)$:
+
+$ P(nu_mu -> nu_e) = sin^2 theta cos^2 theta dot 2 (1 - cos phi) = sin^2 (2 theta) thin sin^2 (phi/2) . $
+
+Finally, from the expansion of the momentum, $p_2 - p_1 approx -(m_2^2 - m_1^2) c^3 slash (2 E)$, so $|phi| slash 2 = Delta m^2 c^3 L slash (4 E ħ)$ with $Delta m^2 = m_2^2 - m_1^2$:
+
+#key[
+  $ P(nu_mu -> nu_e) = sin^2 (2 theta) thin sin^2 ((Delta m^2 thin c^3 thin L)/(4 E ħ)) , quad P(nu_mu -> nu_mu) = 1 - P(nu_mu -> nu_e) . $
+]
 
 #corr[
-  A lezione "the difference... $n_3^2$ plus $n_2^2$": è $m_3^2 - m_2^2$. Ho aggiunto esplicitamente la relazione $Delta m_31^2 = Delta m_32^2 + Delta m_21^2$ (detta a parole nella trascrizione). Per la fase $delta$ il docente dice che "if different from zero we need physics beyond the standard model" (come la slide con la stessa dicitura, cfr. Lezione 4): da chiarire con lui. Il riferimento a "Salam e Lee" nella trascrizione riguarda la teoria standard delle interazioni deboli degli anni '60.
+  La derivazione alla lavagna ha segni e fattori incoerenti nella trascrizione (es. "$delta$ square" con segno cambiato, "sin theta cos theta" scritti confusamente, "5 over 4" al posto di $pi slash 4$, "five degree" al posto di 45°). Il risultato finale ($sin^2 2 theta sin^2 (Delta m^2 L slash 4E)$) coincide con la slide. Il segno di $phi$ non influisce sul risultato perché compare al quadrato.
 ]
 
-== The values of the parameters
+== Properties of the oscillation probability
 
-*The angle $theta_13$.* It was the last to be measured, and only in 2012, at the *Daya Bay* reactor experiment in China, looking at the $overline(nu)_e$ produced by a nuclear power plant in $beta$ decays (high flux, so a strong signal). A detector is placed nearby, and one checks whether the flux of $overline(nu)_e$ detected (through inverse beta decay) is the one expected from the power of the reactor: it is *lower*, since a fraction of the $overline(nu)_e$ has oscillated into other species that the detector cannot measure. To do this measurement one needs a very high power (gigawatt scale) and a very large detector.
+The probability is the product of two terms:
 
-For a long time $theta_13$ was expected to be zero, or so small that the oscillation probability, which is proportional to $sin^2 2 theta$, goes to zero: with the detectors of the 1990s, which were small, the resolution was not sufficient. Only in 2012, with a high enough power and a large enough volume, was a non-zero value fixed:
++ *$sin^2 (2 theta)$*: the *amplitude* of the oscillation, fixed by the mixing angle, which defines the linear combination of $nu_e$, $nu_mu$ in terms of $nu_1$, $nu_2$. It is a probability, so it is at most 1, and it reaches 1 only for *maximal mixing*, $theta = pi slash 4 = 45 degree$. In that case, at a particular distance (or energy) the transition is complete: at that point all the $nu_mu$ produced at the source have become $nu_e$, and are lost for a detector sensitive to $nu_mu$ only.
++ *$sin^2 (Delta m^2 c^3 L slash 4 E ħ)$*: the *oscillating* term, which depends on the squared-mass difference, the distance and the energy. It is a $sin^2$, so it is always non-negative and $lt.eq 1$.
 
-$ sin^2 (2 theta_13) tilde 0.1 . $
+There is *no oscillation* ($P = 0$) if:
+- $sin^2 2 theta -> 0$ (no mixing: the flavour states coincide with the mass states),
+- $Delta m^2 -> 0$ (the two masses are equal, or both are zero),
+- $L slash E -> 0$ (detector very close to the source).
 
-Remember the formula, valid in the two-flavour approximation:
+The two parameters $theta$ and $Delta m^2$ completely describe the two-flavour oscillation.
 
-$ P = sin^2 (2 theta) thin sin^2 (1.27 thin (Delta m^2 ["eV"^2] thin L ["km"])/(E ["GeV"])) , $
+=== Oscillation length
 
-(with $L$ in m and $E$ in MeV the constant is the same): at a given distance and energy, the oscillation probability has an amplitude $sin^2 2 theta$. If $theta -> 0$ there is no oscillation.
+The oscillation term depends on $L$ and $E$ only through the ratio $L slash E$. The *oscillation length* $L_"osc"$ is the distance between two consecutive maxima of the transition probability, defined by
 
-Data analysis in a reactor experiment: since the distance is known and the energy spectrum of the reactor $overline(nu)_e$ is known, one gets from the fit a *correlated* measurement of the mixing angle (on the $x$ axis of the allowed-region plot) and of $Delta m^2$ (which modulates the oscillating term); because the spectrum is not monochromatic, the effect of the oscillation changes slightly with energy. The value of $Delta m_31^2$ can be cross-checked: it is fixed by the one measured in the solar and atmospheric sectors, $Delta m_31^2 = Delta m_32^2 + Delta m_21^2$ (see above), and it is almost equal to $Delta m_32^2$ because $Delta m_21^2$ is much smaller.
+$ (Delta m^2 c^3 L_"osc")/(4 E ħ) = pi quad ==> quad L_"osc" = (4 pi E ħ)/(Delta m^2 c^3) prop E . $
+
+Using it, the probability can be written as $P = sin^2 2 theta thin sin^2 (pi L slash L_"osc")$.
+
+The *survival probability* is the complement:
+
+$ P(nu_mu -> nu_mu) = 1 - sin^2 (2 theta) thin sin^2 ((Delta m^2 c^3 L)/(4 E ħ)) , $
+
+with a minimum $1 - sin^2 2 theta$ (which is zero for maximal mixing), and a maximum of 1 at multiples of $L_"osc"$. If the detector is sensitive to the *produced* species, it is best placed at the *minimum of the survival probability*; if it is sensitive to the *other* species (appearance), it should be placed at the *maximum of the transition probability*.
+
+=== A practical formula
+
+Restoring the units and using $ħ c = 197.3$ MeV fm, the phase becomes
+
+$ (Delta m^2 c^4 L)/(4 ħ c E) = 1.27 thin (Delta m^2 ["eV"^2] thin L ["km"])/(E ["GeV"]) = 1.27 thin (Delta m^2 ["eV"^2] thin L ["m"])/(E ["MeV"]) , $
+
+so that
+
+$ P(nu_alpha -> nu_beta) = sin^2 (2 theta) thin sin^2 (1.27 thin (Delta m^2 ["eV"^2] thin L ["km"])/(E ["GeV"])) , quad L_"osc" approx 2.48 thin (E ["GeV"])/(Delta m^2 ["eV"^2]) "km". $
 
 #corr[
-  "10 to 12" = 2012. "Delta prime squared" → $Delta m^2$; "gigabyte" → gigawatt (potenza termica del reattore). A lezione si dice "sin²2θ₁₃ dell'ordine di 0.1": il valore attuale è circa 0.085 ($theta_13 approx 8.5 degree$) — valore mio, coerente con "0.1".
+  A lezione si dice che la formula resta valida passando da metri a chilometri "provided the energy scales by a factor of three..." (parole confuse): è il rapporto $L slash E$ che conta; $L$ in m con $E$ in MeV, oppure $L$ in km con $E$ in GeV, danno la stessa costante $1.27$ (entrambi scalano di $10^3$). Il valore $2.48$ km per $L_"osc"$ è dalla slide ($pi slash 1.27 = 2.47$).
 ]
 
-*The other angles and the mass differences.* The two squared-mass differences are very different (slide *Neutrino Oscillation Data*, "up to date values"):
-
-- the *solar* difference is *small*, of the order of $10^(-5)$ eV#super[2] ($Delta m_21^2 approx 7.5 times 10^(-5)$ eV#super[2]);
-- the *atmospheric* one is *large*, about $2.5 times 10^(-3)$ eV#super[2] (a factor of order $10^2$ to $30$ larger).
-
-Remember that, given the distance and the energy, the larger $Delta m^2$ is, the faster the oscillation in $L slash E$. The mixing angles quoted in the lecture are about $34 degree$ for the solar angle ($theta_12$), about $41 degree$ for the atmospheric one ($theta_23$), and a *relatively small* one for the reactor angle ($theta_13$).
-
-#corr[
-  "344 degrees" nella trascrizione = $34 degree$. I valori numerici di $Delta m^2$ e di $theta_13$ non sono letti dal docente: "$10^(-5)$ eV²" per il solare e "un fattore circa $10^2$" per il rapporto; ho aggiunto $7.5 times 10^(-5)$ e $2.5 times 10^(-3)$ eV² dalla letteratura (il rapporto è circa 30, non 100: ho scritto "tra $10^2$ e 30" per rispettare il detto del docente). La slide "Neutrino Oscillation Data" riporta i valori aggiornati in forma di immagine, non estraibile come testo.
-]
-
-Maximal mixing, $theta = 45 degree$, gives $sin^2 2 theta = 1$. In the atmospheric sector the mixing is (almost) maximal, so with the detector placed at the proper distance and energy essentially *all* the $nu_mu$ component can be flipped into $nu_tau$. The solar angle is also large; in the lecture it is described as close to maximal. In the reactor sector the angle is small, so the amplitude is small, and with insufficient resolution it was legitimate, in the 1990s, to believe it was zero.
-
-#corr[
-  A lezione si dice che "in the solar sector all the electron neutrino components are flipped to the tau neutrino component": nel caso solare il mixing è tra $nu_e$ e una combinazione di $nu_mu$ e $nu_tau$, e $theta_12 approx 34 degree$ non è massimale ($sin^2 2 theta_12 approx 0.85$). L'affermazione "quasi massimale" va intesa come "grande". Il caso atmosferico è invece ($nu_mu -> nu_tau$) quasi massimale ($theta_23 tilde 45 degree$).
-]
-
-== Neutrino mass ordering (hierarchy)
-
-In the oscillation term only the *squared-mass differences* appear, and in the two-flavour approximation also with a square: $sin^2 (Delta m^2 dots)$. So one measures $|Delta m^2|$ and not the *absolute* values of the masses. In the three-flavour case there are three differences, $Delta m_21^2$, $Delta m_32^2$ and $Delta m_31^2$, and in principle *two different orderings* of the three mass eigenstates are possible (*mass hierarchy* or *mass ordering*):
+*Sensitivity to $Delta m^2$.* Since the oscillation phase depends on $L slash E$, the smallest $Delta m^2$ one can probe is of order $E slash L$. Different choices of baseline and energy test different mass scales:
 
 #align(center)[
   #table(
-    columns: (auto, 1fr, 1fr),
-    align: (left, left, left),
-    inset: 7pt,
+    columns: (auto, auto, auto, auto),
+    align: center + horizon,
+    inset: 6pt,
     stroke: 0.5pt + luma(150),
-    table.header([], [*Normal hierarchy (NH)*], [*Inverted hierarchy (IH)*]),
-    [Ordering], [$m_1 < m_2 < m_3$], [$m_3 < m_1 < m_2$],
-    [Picture], [$nu_1$, $nu_2$ close together (small solar splitting), $nu_3$ far above], [$nu_1$, $nu_2$ close together and *heavier*, $nu_3$ far below],
-    [Status], [not yet resolved], [not yet resolved],
+    table.header([*Experiment*], [*$L$*], [*$E$*], [*Sensitivity to $Delta m^2$*]),
+    [Reactor (short baseline)], [$tilde 100$ m], [$tilde 10$ MeV], [$tilde 10^(-1)$ eV#super[2]],
+    [Accelerator (long baseline)], [$tilde 10^3$ km], [$tilde 10$ GeV], [$tilde 10^(-2)$ eV#super[2]],
+    [Atmospheric (through the Earth)], [up to $tilde 10^4$ km], [$tilde 10$ GeV], [$tilde 10^(-3)$ eV#super[2]],
+    [Solar], [$1.5 times 10^8$ km (1 AU)], [$tilde 1$ MeV], [$tilde 10^(-11)$ eV#super[2]],
   )
 ]
 
-The two eigenstates $nu_1$ and $nu_2$ are those related to solar neutrinos, with the small splitting $Delta m_21^2$ ($tilde 10^(-5)$ eV#super[2]), so they are always *nearby* each other. The third one is far from the first two (large atmospheric splitting): it can be above (normal) or below (inverted). The absolute mass scale is unknown too: how big is the lightest mass compared with zero? At present we measure only the differences.
-
-Why does it matter? In the two-flavour approximation, which describes the solar and atmospheric data, the sign does not matter and the effect of the oscillation is always the same. But when one considers the *full three-flavour* transition probability, in which all three components contribute at the same time, the difference between the orderings changes the transition probability (e.g. in the dependence of the fit of $theta_13$ and $Delta m_31^2$: one has $|Delta m_31^2|$, but one may have $m_3^2 < m_1^2$ or $m_1^2 < m_3^2$), and it affects experiments sensitive to the full three-flavour effect.
+Since in an experiment one does not know *a priori* where the oscillation is, using different baselines and energies allows one to explore different $Delta m^2$ scales. The largest scale (smallest $Delta m^2$) is reached with solar neutrinos, at 1 AU from the source. This tells us that, if the total neutrino mass is tiny, the mass *differences* are even smaller.
 
 #corr[
-  La trascrizione è molto frammentaria in questa parte ("when we took this formula, which provides, let me know, where is that? Sorry, sorry"). Ho riportato il contenuto confermato dalla slide *Neutrino Mass Hierarchy (Ordering)* (NH vs IH, "not yet resolved") e dal ragionamento del docente.
+  La trascrizione parla di "CERN to Buenos Aires" (→ ordine di $10^3$ km, ad esempio CERN → Gran Sasso, 730 km), di propagazione atmosferica su "10 to 40 kilometers" (→ fino a $tilde 10^4$ km, il diametro della Terra è ~12 700 km) e di "150 kilometers, 150 million of kilometers" per la distanza Terra–Sole (→ $1.5 times 10^8$ km $= 1.5 times 10^(11)$ m). Le sensibilità sono quelle della slide (*Transition Probability – A Simple Formula*, Lezione 2).
 ]
 
-== Sterile neutrinos
+=== Summary of what we know
 
-*What are they?* So far only *three* neutrino species have been observed in the weak interaction, each associated with the corresponding charged lepton ($nu_e$ with $e$, $nu_mu$ with $mu$, $nu_tau$ with $tau$), plus the corresponding antiparticles. We have a precise determination of the number of *active* species from accelerator experiments (the width of the $Z^0$ decay, shown last time, is compatible with exactly three species).
+- The neutrino mass is very small, but *different from zero* (direct and indirect measurements give less than a fraction of an eV).
+- Neutrinos *oscillate*: since the 1960s several experiments find fewer neutrinos in the detector than expected from the source flux.
+- The probability depends on two parameters, $theta$ (amplitude) and $Delta m^2$ (phase), and on $L slash E$.
 
-But in the *Dirac* description of a fermion, the number of neutrino species that can be put in the theory is not fixed: one can add *extra neutrinos*, each one with a corresponding mass eigenstate. Why are they *sterile*? Because they do not show up in the weak interaction. As we know from the experiments of Wu and Goldhaber, the neutrino participates in the weak interaction only if it has the *right helicity*: left-handed neutrinos and right-handed antineutrinos. A *right-handed neutrino* (and, in the antiparticle sector, a left-handed antineutrino) does not take part in the weak interaction processes and does not appear in the decay of the $Z^0$: it would be a sterile neutrino $nu_s$. The $Z^0$ width does not exclude them, because they do not couple to it ($Z^0 -> nu_s overline(nu)_s$ does not occur).
+== Oscillation regimes
 
-They could still exist in the Dirac model, with a mass; they could manifest themselves through *oscillations* and through gravity.
+The relevant quantity is $L slash L_"osc"$. Fix $theta$ and $Delta m^2$ and look at the three regimes (slide *Oscillation Regimes*):
 
-*Effect on the oscillations.* If one or more sterile neutrinos exist, they mix with the active ones: the oscillation probability changes. For example, one starts from an electron neutrino produced in a reactor, and a fraction goes into a sterile neutrino. We do not observe sterile neutrinos (they do not interact), but we observe that the fraction of electron antineutrinos that disappears is *larger than that expected in the standard three-flavour scheme*.
-
-*The seesaw idea.* In the Dirac model we expect that the sterile neutrinos have a mass much larger than that of the active ones. This is the *seesaw mechanism* (a paper on it is in the course material): to balance the smallness of the masses of the active neutrinos that we see in weak interactions, the sterile neutrinos must have a very large mass. Schematically (this relation is an addition of mine, standard in the literature):
-
-$ m_nu approx m_D^2/M_R , $
-
-where $m_D$ is a Dirac mass of the order of the charged-lepton or quark masses and $M_R$ is the (large) mass of the right-handed neutrino: the larger $M_R$ is, the smaller the active mass $m_nu$.
-
-#qa[Why should the mass of the sterile neutrino be very large? And could it not be left-handed and very heavy?]
-
-The mass of the active neutrinos is very small: from cosmology and from nuclear physics we know that it is a fraction of an eV (less than 1 eV). To have such small masses in the Dirac model (as one solves the equation), the right-handed neutrinos must have a very different mass, very large; since they have the wrong helicity, they do not interact with the electrons through the weak interaction. (For the details, see the paper on the seesaw mechanism.) As for the helicity: the weak interaction involves only left-handed neutrinos, so the corresponding sterile partners must be right-handed; so if sterile neutrinos exist, they have the helicity that does not allow them to participate in the weak interaction.
+#align(center)[
+  #table(
+    columns: (auto, auto, 1fr),
+    align: (center, center, left),
+    inset: 6pt,
+    stroke: 0.5pt + luma(150),
+    table.header([*Regime*], [*$L slash L_"osc"$*], [*What you see*]),
+    [Oscillation starts], [$lt.double 1$], [no oscillation yet: the transition probability is almost zero],
+    [First maximum], [$approx 1 slash 2$], [$sin^2 (pi slash 2) = 1$: maximum amplitude, $P = sin^2 2 theta$],
+    [Fast oscillations], [$gt.double 1$], [many maxima and minima: the pattern is averaged out],
+  )
+]
 
 #corr[
-  Questa parte della trascrizione (discussione finale sulle domande degli studenti) è molto confusa: "this derived", "dietro Majorana"... Ho riportato solo i contenuti coerenti. Nel testo "dietro Majorana" è Ettore Majorana (anni '30: l'ipotesi di una particella uguale alla propria antiparticella); "forties" è un errore (1937). Il docente aggiunge che la misura del doppio beta (senza neutrini) non permette ancora di decidere tra Dirac e Majorana, e che nel caso di Majorana il problema della piccolezza della massa ha una soluzione naturale (seesaw). La formula $m_nu approx m_D^2 slash M_R$ è un'aggiunta mia.
+  A lezione "1.5" per il primo massimo: è $L slash L_"osc" approx 1 slash 2$ (come nella slide). Con $P = sin^2 2 theta thin sin^2 (pi L slash L_"osc")$ il massimo è per $pi L slash L_"osc" = pi slash 2$.
 ]
 
-*Why do we think they could exist?* The question became relevant with the *LSND* experiment, at the end of the 1990s, at an accelerator facility (a $overline(nu)_mu$ beam; they looked for $overline(nu)_e$ appearance). In the reactor experiments, studying the disappearance of $overline(nu)_e$ at short baselines, the number of $overline(nu)_e$ detected is, at first approximation, explained by oscillation into other active flavours, but with some small *anomalies*. In LSND they knew exactly the flux expected, took into account the standard oscillation effects, and observed a difference. Both anomalies (slide): $overline(nu)_e$ *appearance* at an accelerator facility, and $overline(nu)_e$ *disappearance* at a reactor facility. The results are "not confirmed but never ruled out".
+=== Energy smearing
 
-In an accelerator experiment one can in principle measure, with the same facility and the same detector, both the neutrino and the antineutrino channels. If CP is conserved ($delta = 0$), both channels should give the same result, but the data are described *almost* correctly by the three-flavour scheme, not exactly: this suggests that part of the flux might go into sterile neutrinos, which we cannot see since they do not couple through the weak interaction. They disappear; but since they are part of the unitary mixing matrix (active and sterile together), something is missing in the three-flavour description.
+If the source is not monochromatic, or the detector has a finite energy resolution, at a fixed distance one is *averaging* the oscillation over a distribution of energies (slide: dashed line = fixed energy, solid line = smeared energy).
 
-The experimental resolution is not enough, either at accelerators or at reactors, to claim a discovery.
+- For $L slash L_"osc" lt.double 1$: the effect of smearing is small (the curve is smooth, all energies are in the same, non-oscillating region).
+- Around $L slash L_"osc" approx 0.5$: maximum amplitude.
+- For $L slash L_"osc" gt.double 1$: the maxima and minima are averaged. The averaged probability is the mean between the maximum and the minimum, which for maximal mixing ($theta = 45 degree$) is $1 slash 2$; in general
+
+  $ ⟨ P(nu_alpha -> nu_beta) ⟩ = 1/2 sin^2 (2 theta) $
+
+  (for a smaller mixing angle the average is the same fraction of a smaller maximum).
+
+=== Spectral distortion
+
+For a *fixed detector position* and a known, non-monochromatic source spectrum, the same effect shows up as a function of energy, but in the *opposite* way (since $L slash L_"osc" prop 1 slash E$, the ratio grows when the energy *decreases*):
+
+- At *low energy* ($L slash L_"osc" gt.double 1$) one is in the fast-oscillation regime: a fraction of the flux disappears (on average $1 slash 2 sin^2 2 theta$) but the *shape* of the spectrum is *not distorted*.
+- At *high energy* the transition probability changes slowly with $E$ and the *shape of the spectrum is strongly distorted* (maximal distortion).
 
 #corr[
-  A lezione l'esperimento è chiamato "lsnd which means liquidation": è *LSND* (Liquid Scintillator Neutrino Detector). Nella slide compare "The LSND Results @ Fermilab": storicamente LSND era a *Los Alamos* (LAMPF), non a Fermilab: da verificare. "End of the night piece" = fine degli anni '90.
+  A lezione la frase "$L slash L_"osc" prop E$" è usata in modo ambiguo: $L_"osc" prop E$, quindi $L slash L_"osc" prop 1 slash E$. Ho esplicitato la conclusione (basse energie ↔ regime di oscillazioni veloci).
 ]
 
-*The minimal extension: 3 active + 1 sterile.* The simplest perturbation is *one* extra sterile neutrino at the eV scale, which slightly changes the three-flavour mixing that we know: the mixing matrix becomes a *$4 times 4$ unitary matrix*, with new elements describing the fraction of the sterile state in each mass eigenstate, and a new mass splitting ($Delta m_41^2 tilde 1$ eV#super[2]). In the normal-ordering scheme, for example, the new splitting is much larger than the other two, so $Delta m_31^2$ almost coincides with $Delta m_32^2$, and the information from the atmospheric sector gives the expected $Delta m^2$ for the reactor.
+=== The role of the energy resolution
 
-The "colour" fractions in the slide picture show the content of each flavour in each mass eigenstate: $nu_1$ is mostly $nu_e$, with a fair fraction of $nu_mu$; the elements connecting the active flavours with the new state must be *very small*, otherwise the solar and atmospheric oscillations would be different from what is observed.
+With a perfect energy measurement one would see the oscillation pattern in the spectrum. A liquid scintillator measures the energy through the number of collected photons $N_gamma prop E$, whose fluctuation scales as $sqrt(N_gamma)$, so the relative resolution has the form
 
-At present, when we put together the data of the three sectors (solar, atmospheric and reactor) and the constraints from *cosmology*, there is some *tension*: the data show some anomalies, but we lack the tools to decide whether sterile neutrinos exist or not (slide: "Tensions with existing data and cosmology constraints").
+$ (sigma_E)/E = a ⊕ b/sqrt(E) $
 
-*Cosmological consequences.* A sterile neutrino, if it exists, does not interact weakly but has a *mass*, and so it takes part in the evolution of the Universe through *gravity*: it would affect the formation of the galaxies and of the structures we observe. This is why it is so important to measure the total flux (energy density) of *cosmological neutrinos* (relic neutrinos): since the neutrino mass is small but the flux is huge, the relic neutrinos can influence the cosmological evolution, and cosmology can constrain the effective number of species ($N_"eff" approx 3$) and the total mass.
+(a constant term from detector systematics, plus a statistical term $prop 1 slash sqrt(E)$). If the resolution is worse, the oscillation pattern is washed out: at the end only the *flux deficit* remains, which depends only on the amplitude, i.e. on the *mixing angle*. If one wants to measure *both* $theta$ and $Delta m^2$, one needs a high energy resolution (slide: Monte Carlo of a reactor experiment with different energy resolutions of a scintillator detector). With a known spectrum and a very long baseline (solar neutrinos) one can however be sensitive to very small $Delta m^2$; when the energy resolution is poor the only observable effect is the deficit (as for solar neutrinos, as we will discuss: less neutrinos than expected from the model).
 
 #corr[
-  La trascrizione dice "the minimum that you can have is the one that you get at the one sterile neutrino, expected to be 12" ("12" → probabilmente $tilde 1$ eV). Il paragrafo sul colore dei tre riquadri nella figura è ricostruito dalla slide *Minimal Perturbation: 3 active neutrinos + 1 sterile neutrino*, con la descrizione a lezione.
+  La parte finale di questo paragrafo nella trascrizione è molto confusa ("sometimes you are very precise in the measurement of the other square..."). Ho riportato il senso: ottima risoluzione → si vede il pattern e si misurano $theta$ e $Delta m^2$; cattiva risoluzione → resta il solo deficit di flusso, che dà $sin^2 2 theta$. La forma di $sigma_E slash E$ è quella indicata a lezione ("a constant term plus a term scaling as the inverse square root"); la notazione $⊕$ (somma in quadratura) è mia.
 ]
 
-*Summary of the introduction.* We have now reviewed all the properties of the neutrino in the framework of the Standard Model of particle physics: the weak interactions (neutral and charged current), the helicity, the different possible masses, the oscillations from one species into another, and the open questions (Dirac vs Majorana, absolute mass, mass ordering, sterile neutrinos). We therefore have all the elements from neutrino physics needed to build a detector and to see how neutrinos can be investigated.
+== Oscillations in matter: the MSW effect
 
-== The first detection of the neutrino: the Reines–Cowan experiment
+So far we considered propagation in vacuum. But neutrinos can propagate in matter: for example, solar neutrinos are produced in the core of the Sun, at very high density and temperature (where the thermonuclear fusion of hydrogen into helium takes place), with energies from hundreds of keV to tens of MeV, and they cross the solar matter before leaving; neutrinos from the atmosphere or from accelerators cross the Earth.
+
+The effect was proposed by Wolfenstein (1978) and by Mikheyev and Smirnov (1985–86): the *MSW effect*.
 
 #corr[
-  La parte seguente (storia della rivelazione) riprende e dettaglia la Lezione 1 (slide *Never say never*) e le slide *The Dawn of the Neutrino Detection*, *The Neutrino detection Prequel*, *Fred Reines & Clyde Cowan*. Il docente la presenta come "il dominio che preferisco di più" (ci ha lavorato più di 30 anni).
+  La trascrizione scrive "Smirnov and Walsh-Walt-Sythe": sono *Mikheyev, Smirnov e Wolfenstein* (slide: L. Wolfenstein, Phys. Rev. D17, 2369 (1978); S.P. Mikheyev, A.Yu. Smirnov, Sov. J. Nucl. Phys. 42 (1986) 913). "Hundreds of PV up to tens of PV" → centinaia di keV fino a decine di MeV (cfr. Lezione 1).
 ]
 
-The first detection of neutrinos was achieved at the beginning of the 1950s by *Frederick Reines* (a theorist, with a deep interest in fundamental physics) and *Clyde Cowan* (an experimental physicist, in the domain of particle physics), with a group of collaborators, in the *Poltergeist project* (1953–1956): the first detection of (anti)neutrinos produced in a reactor.
+*Physical picture.* In matter all neutrino flavours can undergo *coherent forward elastic scattering* on the particles of the medium (the momentum of the neutrino is unchanged). The situation is analogous to the *refraction of light* in a medium: different "colours" propagate with different effective speeds. Here the different mass states, and the different flavours, "see" a different effective *potential*, and this reshapes the mixing during the propagation.
+
+- *Neutral current* (exchange of a $Z^0$): possible for *all* flavours, with the same strength, on nucleons and electrons of the medium. It is a common term for $nu_e$, $nu_mu$, $nu_tau$ and therefore does not change the oscillation pattern.
+- *Charged current* (exchange of a $W$): in ordinary matter there are electrons, but no (stable) muons or taus. So only *electron neutrinos* (and antineutrinos) can interact with the electrons via charged current: this gives an *extra potential for $nu_e$ only*.
+
+The effective weak potential therefore depends on the *density of electrons and nucleons*, and it is different for $nu_e$ and for $nu_mu$, $nu_tau$ (and has opposite sign for antineutrinos). Adding it to the vacuum Hamiltonian (slide):
+
+$ H_M = (Delta m^2)/(4 E) mat(-cos 2 theta, sin 2 theta; sin 2 theta, cos 2 theta) plus.minus sqrt(2) G_F mat(n_e - n_n slash 2, 0; 0, -n_n slash 2) , $
+
+where $G_F$ is the Fermi constant, $n_e$ and $n_n$ the electron and neutron densities, and the sign $plus.minus$ is $+$ for neutrinos and $-$ for antineutrinos.
 
 #corr[
-  "Friedrich Klein... Klein-Gowan", "Rines and Combo", "Klein and Gowan" → Reines e Cowan. "Why 'bottage'?" → Poltergeist (il docente sta per spiegare il nome, poi riassume la storia di Pauli e Fermi: il nome allude all'elusività del neutrino, il testo non lo dice esplicitamente). Date: Reines 1918–1998, Cowan 1919–1974 (slide).
+  A lezione l'esposizione di questa parte è molto frammentaria (frasi come "the neutrino component is more effective the divide, the forward..."). L'ho riorganizzata seguendo la slide *Two Flavours Mixing in Matter*. Il termine con $n_n$ è comune a tutti i sapori (NC), quello con $n_e$ solo a $nu_e$ (CC). Anche il segno ($+$ per $nu$, $-$ per $overline(nu)$) è dalla slide.
 ]
 
-=== The prequel
+=== Transition probability with constant density
 
-- *1930 — Pauli*: the "desperate remedy" for the continuous beta spectrum: a neutral particle with tiny mass, a fermion, which turns the two-body decay into a three-body decay (the missing energy is shared among three bodies).
-- *1934 — Fermi*: the theory of $beta$ decay (the birth of the neutrino and of weak interactions).
-- *Bethe and Peierls*: via the inverse beta decay a free neutrino could be revealed, but with *probability practically zero* (from Fermi's calculation).
-- *1940s*: the atomic bomb and the Manhattan Project. *1950s*: nuclear power plants. An *intense $overline(nu)_e$ source* is now available.
+For a constant density (a good approximation for the Earth, not valid for the Sun, and certainly not for the core of a supernova), the form of the probability is the same as in vacuum, with *effective* parameters:
+
+$ P(nu_e -> nu_mu) = sin^2 (2 theta_m) thin sin^2 ((Delta m_m^2 thin L)/(4 E)) , $
+
+#key[
+  $ Delta m_m^2 = Delta m^2 sqrt((cos 2 theta - A)^2 + sin^2 2 theta) , quad
+  sin^2 2 theta_m = (sin^2 2 theta)/((cos 2 theta - A)^2 + sin^2 2 theta) , quad
+  A = plus.minus (2 sqrt(2) G_F n_e E)/(Delta m^2) . $
+]
+
+Here $Delta m_m^2$ is the *effective mass difference in matter* and $theta_m$ the *effective mixing angle in matter*; the density enters only through $A prop n_e E slash Delta m^2$.
+
+Special cases:
+
+- *No matter* ($n_e -> 0$, $A -> 0$): $Delta m_m^2 -> Delta m^2$ and $sin^2 2 theta_m -> sin^2 2 theta$ (using $cos^2 2 theta + sin^2 2 theta = 1$): one recovers the vacuum solution.
+- *Suitable densities*: if $A = cos 2 theta$, the term $(cos 2 theta - A)$ vanishes and $sin^2 2 theta_m = 1$: the effective mixing is *maximal*, whatever the vacuum value of $theta$ (even if it is small). This is a *resonance*: the transition probability can reach its maximum even if the vacuum mixing is small.
+
+When neutrinos leave the Sun, they may cross a region where the density satisfies the resonance condition: the flux reaching the Earth is therefore *not* simply the vacuum oscillation of the neutrinos produced by the fusion reactions, but is affected by the matter effect. Even if only $nu_e$ are produced in the core, at the surface of the Sun a $nu_mu$ (and $nu_tau$) component is present, and then they propagate in vacuum to the Earth. A detector sensitive only to $nu_e$ therefore sees a flux deficit.
 
 #corr[
-  La slide *Neutrino detection Prequel* dà "1936 Bethe & Peierls", ma l'articolo di Bethe e Peierls (_Nature_ 133, 532) è del 1934, come nella slide della Lezione 1. Anche la sezione d'urto è riportata male a lezione: "of the order of $10^(-3)$ cm²" → $tilde 10^(-44)$ cm² (a 2–3 MeV, come nella Lezione 1).
+  A lezione si dice "in order to get this value equal to zero" riferito a $cos 2 theta - A = 0$. Ho esplicitato la condizione di risonanza. Ho anche riportato che per l'espansione "$A = plus.minus$" il segno distingue neutrini e antineutrini.
 ]
 
-The inverse beta decay (IBD). In neutron beta decay
+== Three-flavour mixing
 
-$ n -> p + e^- + overline(nu)_e $
+The two-flavour case is the approximation used for the first solar and atmospheric oscillation analyses (a single mixing angle and a single $Delta m^2$). In general, since we know that there are three active flavours, the weak-interaction states are linear combinations of three mass eigenstates through a $3 times 3$ unitary matrix $U$ (the *PMNS matrix*, from Pontecorvo, Maki, Nakagawa, Sakata).
 
-charge is conserved, and so is lepton number: the electron has $L_e = +1$ and the antineutrino $L_e = -1$, so the total is zero. According to Fermi's hypothesis the reaction can be *reversed*: if an electron antineutrino has enough energy, it can interact with a proton and produce a neutron and a positron,
+The *Standard three-neutrino mixing* (slide) is supported by robust and consistent observations from solar, atmospheric and short-/long-baseline (reactor/accelerator) data, which exclude additional (sterile) neutrinos at the level of current data:
 
-$ overline(nu)_e + p -> n + e^+ . $
-
-This reaction (the *inverse* beta decay) has a *threshold*: the final state ($n + e^+$) is heavier than the initial proton (the mass difference is about 1.8 MeV), so the antineutrino must have an energy of at least
-
-$ E_nu^"th" approx (m_n + m_e) - m_p approx 1.8 "MeV" . $
+- three active flavours $nu_e, nu_mu, nu_tau$;
+- three massive eigenstates $nu_1, nu_2, nu_3$;
+- flavour states as superpositions of mass states through a $3 times 3$ unitary matrix;
+- the number of *active* neutrinos is $N_nu tilde 3$ (from accelerators — the $Z^0$ width — and from astrophysical/cosmological constraints, as discussed);
+- the number of massive neutrinos is not known *a priori*, but the masses satisfy $m_1, m_2, m_3 lt.tilde 1$ eV.
 
 #corr[
-  A lezione "the total mass of the proton is higher than the sum of the mass of a neutron or proxytone": il senso corretto è che neutrone + positrone sono più pesanti del protone di circa 1.8 MeV ($m_n - m_p = 1.29$ MeV, $m_e = 0.51$ MeV). In realtà la soglia esatta è $((m_n + m_e)^2 - m_p^2) slash (2 m_p) approx 1.806$ MeV (Lezione 1).
+  Ripreso l'argomento già discusso: la larghezza della $Z^0$ dà esattamente 3 neutrini attivi (Lezione 3), e il numero di autostati di massa non è fissato a priori. La parte della trascrizione che parla del numero di neutrini in cosmologia ("the standard square value of the mass...") è incompleta e non è riportata.
 ]
 
-Fermi's theory then tells us that the IBD makes neutrino detection possible, provided:
+In the three-flavour case the probability is
 
-+ we have a *very intense flux* of electron antineutrinos;
-+ we have a *detector big enough* that the convolution of the flux with the size of the detector (and the cross section and efficiency) gives a number of interactions that is *higher than the fluctuation of the background*.
+$ P(nu_alpha -> nu_beta) (L, E) = sum_(k, j) U_(beta k) U_(alpha k)^* U_(beta j)^* U_(alpha j) thin e^(-i (Delta m_(k j)^2 L)/(2 E)) , quad alpha, beta = e, mu, tau, quad k, j = 1, 2, 3 . $
 
-At that time Bethe and Peierls, two famous physicists, argued that, according to Fermi's calculation, there was no chance to see this reaction: the cross section was of order $10^(-44)$ cm#super[2], so the probability seemed negligible. But the smallness of the cross section can be *compensated* by a sufficiently intense flux and by the size of the detector (with a suitable efficiency).
-
-=== The source
-
-The first problem is where to find a very intense flux of $overline(nu)_e$.
-
-*The atomic bomb.* The idea came from Reines at Los Alamos, in the theoretical group working on the development of the atomic bomb: he was in charge of calculating (and measuring) the power of the test explosions. In the fission of the bomb a huge number of unstable fragments are produced in the uranium chain, with very short lifetimes: they undergo beta decay and emit a huge flux of $overline(nu)_e$. The flux is proportional to the total power, i.e. to the number of fissions: about *6 antineutrinos per fission*, and a very large number of fissions in a very short time.
+It is still a function of the distance and of the energy, and it is weighted by the *complex elements of the matrix $U$* (which fix the oscillation *amplitude*) and by a phase factor that depends on the squared-mass differences $Delta m_(k j)^2$ (the oscillation *phase*). There are only *two independent* mass differences: if one measures $Delta m_(21)^2$ (e.g. with solar neutrinos) and $Delta m_(32)^2$ (atmospheric), the third one, $Delta m_(31)^2$, is determined by them.
 
 #corr[
-  La trascrizione dice "16 nuclear production" → 6 antineutrini per fissione (come nella slide: "6 neutrinos per fission"). Il docente dice che il flusso è "isotropo, su $4 pi$", quindi il rivelatore va messo molto vicino alla sorgente.
+  La formula è quella della slide (*Oscillation probability*), riportata in forma standard con $ħ = c = 1$ (la fase vera è $Delta m_(k j)^2 c^3 L slash (2 E ħ)$, cfr. la derivazione a due sapori). Nella trascrizione si parla di "complex conjugated fields... weighted by a vector phase": significa gli elementi $U U^*$ pesati dal fattore di fase.
 ]
 
-*The nuclear reactor.* One can go from an atomic bomb (uncontrolled fission) to a *nuclear power plant* (controlled fission), where the flux is reduced by a factor of $10^3$–$10^4$ but is *constant in time*. So there are two options: a very intense flux for a few seconds (bomb), or a lower flux over long times (reactor).
+=== Neutrinos and antineutrinos, CP
 
-The other intense source close to us is the Sun, but it emits $nu_e$ and not $overline(nu)_e$, so it cannot be used with the IBD; moreover, at that time nobody thought to detect solar neutrinos.
+Neutrinos are left-handed and antineutrinos right-handed. Under *parity* a left-handed neutrino would become right-handed (but such a state does not exist for the weak interaction); under *charge conjugation* the neutrino goes to the antineutrino. Under the combined *CP* transformation a left-handed neutrino goes to a right-handed antineutrino, and *both* are compatible with the weak interaction, so CP is, to a first approximation, a symmetry of the weak interaction (it is violated only slightly).
 
-=== Reines in the Manhattan Project
+Right-handed antineutrinos are described by the CP-conjugated fields: the probability for antineutrinos is obtained by replacing $U -> U^*$:
 
-In 1944 Reines joined the Manhattan Project (Theoretical Division at Los Alamos): tests of nuclear weapons and related problems, always interested in fundamental physics, and fascinated by the "impossible challenge" posed by Bethe and Peierls. Aware of the intense $overline(nu)_e$ flux available in fission (6 per fission), he made the calculation: with a very short burst, a very large number of neutrinos.
+$ P(overline(nu)_alpha -> overline(nu)_beta) (L, E) = sum_(k, j) U_(beta k)^* U_(alpha k) U_(beta j) U_(alpha j)^* thin e^(-i (Delta m_(k j)^2 L)/(2 E)) . $
 
-=== The detector
+Consequences:
 
-The detector had to be *large*. "Large" is a concept that changes with time: at that time it meant about one ton ($tilde 1$ m#super[3]) of liquid scintillator. Compare with today: the underground laboratory has detectors of order a kiloton (Gran Sasso, LVD), and astrophysical neutrino telescopes are of order gigatons, for instance a cubic kilometre of ice: the concept of "large" is very different.
+- If CP is conserved, the oscillation parameters of neutrinos determine those of antineutrinos: for example, if one measures $theta$ and $Delta m^2$ for $nu_e$ disappearance from the Sun, one can predict what should happen for $overline(nu)_e$ in a reactor experiment, because the two are connected through the complex-conjugated matrix. The $L slash E$ dependence (the phase) is the same.
+- If CP is violated, $P(nu_alpha -> nu_beta) != P(overline(nu)_alpha -> overline(nu)_beta)$. At present there is no experimental evidence that the two sectors differ, so one can verify the hypothesis by comparing different experiments.
 
 #corr[
-  A lezione "1000 ton" per il rivelatore al Gran Sasso (→ LVD, circa 1 kt) e "gigatons: 1 km#super[3] of ice" (IceCube). Il rivelatore di Reines e Cowan era di circa 1 m#super[3] (slide Lezione 1: ~1400 l), a lezione ("one ton") l'ordine di grandezza è lo stesso.
+  Il passaggio corrispondente nella trascrizione è confuso: "the parity transformation ... is violated by the CP violation". Il senso è: la parità è violata dall'interazione debole, mentre CP è approssimativamente conservata; a lezione si dice anche che "if CP is not violated the neutrino sector determines the antineutrino sector". Ho riscritto in modo coerente. L'osservazione su parità, elicità e CP richiama quanto detto nella Lezione 3 sugli esperimenti di Wu e Goldhaber.
 ]
 
-The idea was a *giant "monster"* liquid-scintillator detector. A liquid scintillator is a medium in which the interaction of ionising particles produces light; the light is collected by *photomultipliers* (PMTs): the light produces photoelectrons in a cathode, which are amplified; the opto-electronic system converts light into an electrical signal proportional to the number of collected photons, and so to the energy released.
+=== Standard parameterisation of the mixing matrix
 
-The liquid scintillator is an organic mixture of carbon and hydrogen; the lecture quotes a chemical formula of the type C#sub[n]H#sub[2n+2] with $n approx 9.6$, "almost equivalent to diesel".
+The matrix $U$ is decomposed as a product of three rotations, associated with the three kinds of experiments that measured them (slide: atmospheric data, reactor data, solar data). With $c_(i j) = cos theta_(i j)$ and $s_(i j) = sin theta_(i j)$:
+
+$ U = mat(1, 0, 0; 0, c_23, s_23; 0, -s_23, c_23) mat(c_13, 0, s_13 e^(-i delta); 0, 1, 0; -s_13 e^(i delta), 0, c_13) mat(c_12, s_12, 0; -s_12, c_12, 0; 0, 0, 1) . $
+
+The first factor is the *atmospheric* sector ($nu_mu$ to $nu_tau$), the second the *reactor* sector ($nu_e$ to $nu_3$), the third the *solar* sector ($nu_e$ to $nu_mu$ in the two-flavour limit).
 
 #corr[
-  A lezione la formula "CnHn2n+2" è $"C"_n "H"_(2n+2)$. Gli scintillatori liquidi reali sono in genere solventi aromatici con aggiunta di fluor (non alcani puri): il docente la usa come esempio di miscela organica di C e H. Con "n of the order 9.6" nella trascrizione si intende $n tilde 10$.
+  La matrice esplicita nella slide è un'immagine non estraibile come testo: ho scritto la forma standard (convenzione PDG), coerente con la didascalia della slide ("atmospheric, reactor, solar"). A lezione si commenta solo che "ogni fattore è definito da un angolo di mixing" e che, escludendo la fase di violazione di CP, ogni matrice ha un elemento diagonale pari a 1.
 ]
 
-*Detection of the IBD signal.* The antineutrino interacts with a proton of the scintillator ($overline(nu)_e + p -> n + e^+$), and two signals are produced:
+The oscillation parameters are:
 
-+ the *prompt signal*: the positron produced stops almost immediately and *annihilates* with an electron of the medium, producing two back-to-back gamma rays ($0.511$ MeV each, total $2 m_e c^2 = 1.022$ MeV, plus the kinetic energy of the positron). The gammas interact in the scintillator by Compton scattering, produce electrons that ionise the medium and give scintillation light (UV and visible).
-+ the *delayed signal*: the neutron *thermalises* (slows down in the medium), and when it has thermal energy it is *captured*, typically by a proton of the scintillator ($n + p -> d + gamma$, $E_gamma = 2.2$ MeV) after a delay that depends on the density and properties of the medium.
+- *3 mixing angles*: $theta_12$ (solar), $theta_13$ (reactor), $theta_23$ (atmospheric) — all measured;
+- *1 Dirac CP-violating phase* $delta$ — not yet known;
+- *2 independent squared-mass differences*: $Delta m_(21)^2$ (solar) and $Delta m_(32)^2$ (atmospheric) — measured.
 
-The *coincidence* between the two signals (prompt followed by delayed, in a short time window) discriminates the IBD from the background, which would not produce such a correlated pair.
+If one excludes the CP phase, each rotation matrix is defined by a single mixing angle (and has one element on the diagonal equal to 1); the number of free parameters is therefore three angles and two mass differences (plus the phase $delta$).
 
-If $E_nu$ is the energy of the antineutrino, the visible energy of the prompt signal is related to it. Neglecting the recoil of the neutron (an addition of mine):
-
-$ E_"prompt" = T_(e^+) + 2 m_e approx E_nu - (m_n - m_p) + m_e = E_nu - 0.78 "MeV" . $
-
-So if the energy of the signal is measured, the energy of the antineutrino is known: one can define an energy window where the events are most likely IBD from reactor $overline(nu)_e$.
+*The angle $theta_13$.* For many years it was thought that the mixing between $nu_e$ and $nu_3$ was so small that it could even be zero (so that in a first approximation $nu_tau = nu_3$ and the two-flavour approximations apply). It was measured only in 2012 by the *Daya Bay* reactor experiment via $overline(nu)_e$ *disappearance* (5.2 standard deviations), with hints from other experiments (reactor and accelerator $nu_e$ appearance).
 
 #corr[
-  A lezione l'energia dei $overline(nu)_e$ da reattore è "a few MeV (2–3 MeV)", e si ricorda che "l'annichilazione a riposo del positrone rilascia almeno l'energia di massa del positrone e dell'elettrone" (1.022 MeV). La formula per $E_"prompt"$ è un'aggiunta mia (non scritta a lezione).
+  A lezione si dice "only very recently we measured the correlation between $nu_1$ and $nu_3$": è la misura di $theta_13$ (slide *The $theta_13$ Mixing angle*, Daya Bay 2012). Nella slide, accanto a $delta$ compare la dicitura "if not zero new physics beyond the SM" — da chiarire con il docente cosa si intenda (la fase $delta$ è un parametro della matrice di mixing a tre sapori; la sua misura non è di per sé "nuova fisica" nel senso del Modello Standard esteso con masse dei neutrini).
 ]
-
-=== The first design: the atomic bomb
-
-In the early 1950s Reines and Cowan proposed the atomic bomb as the source. The detector would have to be put very close, but on the surface it would be destroyed by the shock wave. The idea was to *dig a deep well*: the Earth's crust isolates from the shock wave, and inside the well there is a *vacuum system* in which the scintillator counter is suspended. At the time of the explosion a *synchronised system* releases the detector: it is in free fall, inside the vacuum, separated from the shock wave produced at the bottom of the well, which gives a few seconds of undisturbed data acquisition. The release must be synchronised with the explosion.
-
-The proposal was approved (by the Los Alamos laboratory), even though the estimated signal-to-noise ratio was too small to claim a detection: the aim was to test the feasibility of the technique. If the technique works, one can imagine enlarging the detector, the well and the vacuum pipe for a second test.
-
-=== Two new ideas
-
-While digging of the well was already underway, Reines and Cowan proposed two improvements:
-
-+ *Move from the bomb to a reactor.* The flux is lower by a factor $10^3$–$10^4$, but the acquisition time goes from a few seconds to *months*, which compensates.
-+ *Improve the signal selection* by looking not only at the positron annihilation but also at the *neutron capture*, in a *delayed coincidence*. The neutron capture depends on the medium: if the thermalisation time is long, the delay between the two signals is long and the background rejection is poorer. Capture by hydrogen gives a gamma of 2.2 MeV with a typical delay of about 200 #sym.mu\s. If one *dissolves cadmium* in the detector (as cadmium chloride), the capture cross section is much higher, so the delay is reduced to a few microseconds (about 10 #sym.mu\s at most); the energy released in the capture by cadmium is also much larger (about 9 MeV of gamma rays), so the energy can be used as well to select the neutron-capture signal.
-
-#corr[
-  A lezione l'elemento aggiunto è chiamato "carbonated salt", "calcium", "carburetons", "carbucloride" (la slide dice "Cd concentration"): è il *cadmio* (CdCl#sub[2], cloruro di cadmio). Ritardo con idrogeno: "200 Md" → 200 #sym.mu\s; con il cadmio "20 microseconds" detto a lezione, poi corretto a "a few microseconds, up to 10": il valore reale è di qualche #sym.mu\s–10 #sym.mu\s. Il docente dice che la sezione d'urto è "10 times bigger"; per il cadmio è di vari ordini di grandezza più grande (valore mio). L'energia del gamma da cattura su Cd: "980"/"10 MeV" nella trascrizione, circa 9 MeV in realtà.
-]
-
-=== The experiments: Hanford (1953) and Savannah River (1955–56)
-
-*The test detector.* The first detector was small, with a number of photomultipliers around the scintillator tank. They studied the mixture of liquid scintillator and cadmium salt: one would like the highest possible fraction of Cd, but if it is too large the solution is not uniform and the salt falls to the bottom, which is useless; the distribution of the cadmium must be *uniform* in the liquid.
-
-#corr[
-  A lezione "nine positive suppliers... around the sector": il rivelatore di Hanford aveva un numero di PMT dell'ordine di alcune decine (nella letteratura 90 PMT in un serbatoio di circa 300 l: dato mio, da verificare).
-]
-
-*Choice of the photomultipliers.* They must have a low radioactive background. The glass of the PMTs contains potassium, a fraction of which is #super[40]K, which decays emitting gamma rays: the gammas in the glass near the scintillator produce signals that can mimic those of the antineutrino interaction. The idea: since the PMTs also measure the *arrival time*, one can use the *time difference* between the signals on the two opposite sides of the detector (the two annihilation gammas go back to back) to tell whether the interaction point is near the surface or inside. The scintillator itself shields the inner part from the #super[40]K gammas, so a *topological cut* selecting events in the inner part reduces this contamination.
-
-*Reactor background.* The reactor produces fluxes of neutrons and gamma rays (from the beta decays of fission fragments), which must be stopped before reaching the detector: gammas with a layer of high-$Z$ material such as *lead*; neutrons with *shields* made of the same kind of materials used by Fermi to study slow neutrons (hydrogen-rich moderators such as paraffin or water).
-
-*Hanford, 1953.* They moved to the reactor of *Hanford* (Washington State) and tried to make the data-acquisition system work. In a reactor one knows when it is *on* and *off*, and when it is on one knows the power, hence the total flux of $overline(nu)_e$ and the number of interactions expected in the detector. One compares the on and off phases. The expected signal was small (about 0.1–0.3 events in the chosen units, not specified in the transcript). They found a very high counting rate, much larger than the expected one, with a very small difference between on and off. They had managed to reject the background from the reactor (neutrons and gammas) and from the detector, but not the noise due to *cosmic rays*: the primary cosmic rays interact in the upper atmosphere and produce secondary particles, most of them electromagnetic components (electrons) that are absorbed in the atmosphere, but at ground level there is a large number of *muons*, which cross the liquid scintillator, ionise it and give a signal: they had built a *muon detector*. Still, there was a small excess when the reactor was on: a hint of a signal, but not enough.
-
-#corr[
-  A lezione "Amford reactor ... in Washington D.C." e "Hartford, which is nearby Washington": è il reattore di *Hanford*, nello Stato di Washington (non Washington D.C.). Il docente dice anche che il risultato fu riferito da "Cowan in '64": è il lavoro del 1960 (PRL, slide: "1960, Jan 1: Results published on PRL"; la trascrizione "published in 1960" più avanti).
-]
-
-*Savannah River, 1955.* Two years later they moved to the *Savannah River* site, with one of the most powerful reactors of the time (more power means more flux), and *redesigned the experiment*. Instead of a single counter that is at the same time target and detector, they separated the target from the detector. The new design has:
-
-- *three scintillator counters* (I, II, III), with a total mass of liquid scintillator about three times bigger than before (the lecture says "from 1 to 4 ..."), each equipped with PMTs;
-- *two target tanks* (A and B) filled with *water and cadmium chloride* sandwiched between the counters: the place where the $overline(nu)_e + p$ interaction is expected to take place, with the positron signal (back-to-back gammas that reach the adjacent scintillator tanks) and the neutron captured by Cd.
-
-So there are two almost identical sets (counters I–A–II and II–B–III), which behave in the same way and can be compared: what is observed in one should be what is observed in the other.
-
-They also went *very close* to the reactor (deep, under the concrete shielding), so the flux is higher and the cosmic radiation is almost completely absorbed by the concrete; only very-high-energy particles, typically muons, can reach the detector. A muon crossing the detector gives a signal in all the counters and is *rejected*; instead a true $overline(nu)_e$ interaction in one target gives a signal in the two adjacent counters (top and bottom).
-
-#corr[
-  I numeri sulla massa ("from one kiloton to four kiloton") non sono leggibili nella trascrizione: ho riportato solo il rapporto (circa tre volte più scintillatore). L'ordine di grandezza del rivelatore (circa $1$ m#super[3]) è quello della Lezione 1. La descrizione del layout è ricostruita dalla figura citata a lezione (pubblicata nel 1960): "target A / B" e "detector I, II, III".
-]
-
-*Trigger logic.* Since a true event must produce *two* correlated signals in two adjacent counters, one needs a well-designed trigger logic with a *top* chain (counter I–target A–counter II) and a *bottom* chain independent of the top one (counter II–target B–counter III):
-
-+ *Prompt signal (positron annihilation).* The positron stops and annihilates with an electron: two gamma rays of $0.511$ MeV emitted back to back, one in the upper and one in the lower counter: a coincidence between the two counters, with the proper energy (the gammas total $2 m_e c^2 = 1.022$ MeV, plus the kinetic energy of the positron).
-+ *Delayed signal (neutron capture).* After a delay of the order of a few microseconds (up to about 10 #sym.mu\s) there must be a second coincidence signal in both counters, produced by the gamma cascade of the neutron capture on cadmium (about 9 MeV in total — "of the order of 10 MeV" in the lecture), with half of the energy deposited on average in each counter.
-+ *Cosmic-ray veto.* A cosmic muon crosses the whole detector and produces a signal in all the counters at the same time: this is distinguished from the antineutrino event, which has two signals separated in time and energy in the two counters. The rejection of the cosmic-ray component by this tagging maximises the signal-to-noise ratio.
-
-#corr[
-  La parte sulla logica di trigger nella trascrizione è molto confusa ("alpha in the middle", "$gamma gamma$ ... divide the signal half in the alpha detector"): ho ricostruito la logica con il ragionamento fisico (due gamma da 0.511 MeV in coincidenza, poi gamma da cattura). Il ritardo è "of the order of 20 microseconds" a un certo punto e "few microseconds up to 10 microseconds" poco dopo: ho usato il secondo valore.
-]
-
-*Data recording.* In those years there was no modern oscilloscope with digital recording: the oscilloscope was connected to a photographic chain, and when the trigger fired, a *photograph* of the trace was taken, then printed and analysed. Today we can record the signals with a digital oscilloscope and analyse them afterwards.
-
-*Energy calibration.* The amplitude of the signal (a voltage) must be converted to energy: the detector must be calibrated. Reines and Cowan used the *cosmic-ray muons*: a vertical muon crosses the detector, and its mean energy loss is that of a *minimum-ionising particle* ($tilde 2$ MeV per g/cm#super[2], times the density and thickness of the scintillator). A muon crossing the detector can be recognised (signal in all counters at the same time, at the speed of light), and its amplitude corresponds to a known energy loss. In this way one has a scale from the pulse amplitude to the equivalent energy, even if the muon energy itself is very high (of the order of 100 GeV).
-
-#corr[
-  La spiegazione della calibrazione con i muoni nella trascrizione è molto confusa ("pure vertical nuone", "100 dB"). Ho riportato l'idea (muoni al minimo di ionizzazione come "candela standard": perdita di energia nota per spessore attraversato). Il valore "$tilde 2$ MeV per g/cm²" è mio.
-]
-
-*The measured spectrum.* The plot at the end of the lecture shows the counts per second (per energy bin) as a function of energy: at an energy corresponding to the typical energy released by the muon there is a peak. In the energy range associated with the neutron capture, one sees that with the *reactor on* there is an *excess of events* with respect to the *reactor off* line: the difference between the two gives, in a simple way, the flux of neutrinos.
-
-The lecture stops here: the final results of the Reines–Cowan experiment (Savannah River) will be discussed in the next lecture (not next week, but the week after).
 
 #v(1cm)
 #align(center)[#text(size: 9pt, fill: luma(120))[— End of the transcribed part —]]

@@ -1,299 +1,273 @@
 #import "template.typ": corr, key, qa
 
 // =====================================================================
-= Lecture 7 — Cosmic neutrinos and cosmology (Part II): neutrino mass, $N_"eff"$, BBN, detection of the C$nu$B
+= Lecture 6 — The Reines–Cowan experiment: results and checks; principles of neutrino detection
 // =====================================================================
 
 #corr[
-  Questa lezione è tenuta dal collega di cosmologia (seconda e ultima lezione sul tema) e usa le slide *Cosmic ν – Part II* (le stesse della Lezione 6). Ho verificato i numeri sulle slide, che ho letto una per una: dove la trascrizione differisce dalle slide, ho seguito le slide e l'ho segnalato. La trascrizione inizia con alcune frasi organizzative e con la parte finale è tagliata ("So we must conclude the past few minutes").
+  Le slide allegate a questa lezione (*cosmo_neutrinos_2026_1/2.pdf*, "Cosmic ν Part I e II") sono quelle di cosmologia del collega e *non* corrispondono ai contenuti di questa trascrizione (risultati di Reines e Cowan, principi di progetto dei rivelatori, inizio della tecnica radiochimica). Ho quindi lavorato sulla sola trascrizione, appoggiandomi alle slide delle lezioni precedenti (storia di Reines e Cowan). Se hai le slide giuste di questa lezione, mandamele e confronto i numeri. La trascrizione inizia con frasi non pertinenti ("It's one of the best games in the world...") e finisce a metà della spiegazione della tecnica radiochimica.
 ]
 
-== Organisation
+== The Reines–Cowan experiment, continued
 
-On the Moodle page there are the slides of the day and some additional material that is not strictly required for the course, but can be useful to go into greater detail. There is also a link to a *YouTube seminar* (about 45 minutes) on neutrinos and cosmology, which covers essentially the topic of today and is well explained.
+=== The detector and the coincidence logic (recap)
+
+We have almost discussed everything about the detector. The signal of the *positron* (annihilation in the water target) is followed, after a short delay, by the signal of the *neutron capture* on cadmium: this *delayed coincidence* identifies the inverse beta decay (IBD)
+
+$ overline(nu)_e + p -> n + e^+ . $
+
+The two "triads" of the detector (counters I–target A–II, and II–target B–III) give *two independent sub-experiments inside the same experiment*, so one can compare their efficiencies. Using the three-counter structure one can reject the background (in particular the cosmic-ray component) and keep only the pairs of signals associated with the antineutrino interaction.
+
+When the detector is made of counters distributed in a volume, one looks for the *coincidence* between the upper and lower counters, and one also looks at the *time* of the signals.
+
+=== Calibration with cosmic-ray muons
+
+A cosmic muon is an ionising particle which, on average, loses energy at the *minimum-ionising* rate: about $2$ MeV per g/cm#super[2] crossed. Knowing the density and the thickness of the scintillator crossed (a simple geometrical calculation), one knows the average energy released. The mean pulse amplitude measured on the oscilloscope for these muons then gives a *calibration* of the amplitude (volts) in energy (MeV): once the distribution of the signals is known as a function of the pulse height, it can be converted into energy.
+
+The muon distribution extends down to small energy losses (muons that cross only the edges of the detector), so the muon peak has a low-energy tail: random coincidences between a small signal (like a positron one) and a high-energy signal (like neutron capture) can mimic the IBD pair; this is why in the proper energy range one looks at the *excess* with respect to the reactor-off data.
 
 #corr[
-  Le frasi iniziali della trascrizione ("This is an awesome question", "We started in Italy but we will switch back") sono rumore o interventi fuori tema e le ho omesse.
+  A lezione: "this big count, located at 25 volt... corresponds to 92.10 AD": i numeri della calibrazione non sono leggibili nella trascrizione e li ho omessi. Anche "2 mEV, or gram per centimeter square" → $tilde 2$ MeV per g/cm#super[2] (valore standard per il minimo di ionizzazione).
 ]
 
-== Recap: the cosmic neutrino background (C$nu$B)
+=== Summary of the results (Savannah River)
 
-The first part of the universe is similar to the cosmic microwave background (CMB). The relic neutrinos were in equilibrium with the other particles and then *decoupled*; since then they have been cooled by the expansion of the Universe. Today (slide 2):
+The experiment took place at the *Savannah River* reactor site, in South Carolina, and lasted about *five months*. The *exposure* is the data-taking time, divided between
 
-$ T_nu = 0.168 "meV" thin (1.948 "K") , quad n_nu = 360 "cm"^(-3) "(all 6 species)" , $
+- the time with the *reactor on* (power produced; the antineutrino flux is proportional to the instantaneous power), and
+- about 150 hours with the *reactor off*, used to evaluate the background (signals not related to the reactor).
 
-i.e. about $60$ cm#super[-3] per species (3 flavours, neutrino and antineutrino each): just a little less than the CMB photons.
+They measured a very large ratio of the counting rate with the reactor on with respect to the reactor off — of order 5 — in the signal selected by the two correlated pulses (prompt positron signal followed by the delayed neutron signal after a mean delay $Delta t$). Knowing the efficiency of the detector, one can derive the cross section of the process: this was the *first measurement* of the antineutrino cross section on the proton.
 
 #corr[
-  A lezione "energy of 0.17 MHz ... 10 to -4 MHz" → $0.17$ meV ($tilde 10^(-4)$ eV). Il valore $n_nu = 360$ cm#super[-3] è quello della slide ($tilde 60$ cm#super[-3] per specie). Nelle slide della Lezione 2 (Introduzione) si trova invece $56$ cm#super[-3] per specie e $336$ cm#super[-3] in tutto, che è il valore ottenuto da $n_nu = (3 slash 4)(T_nu slash T_gamma)^3 n_gamma slash 2$ con $n_gamma = 411$ cm#super[-3]. La differenza è del 7%: da chiedere al docente quale usare (cambia di poco il fattore 93.14 eV più avanti).
+  "Savannah, Villa, Plastic, South Carolina" → Savannah River (Plant), South Carolina. Le ore con reattore acceso non sono leggibili ("a huge amount of hours"); le 150 ore con reattore spento sono come riportate. Il rapporto ON/OFF "dell'ordine di 5" è come detto a lezione; più avanti il docente dice che il rapporto segnale/rumore raggiunto fu di circa 4. Come aggiunta (non detta a lezione): la sezione d'urto pubblicata nel 1960 è $sigma approx (6.3 plus.minus 1.4) times 10^(-44)$ cm#super[2], in accordo con la previsione di Fermi (Reines–Cowan, _Phys. Rev._ 117 (1960) 159); da verificare.
 ]
 
-Since the neutrino mass is probably of order $0.1$ eV, much larger than $k T_nu approx 10^(-4)$ eV, the relic neutrinos are *non-relativistic today* (they were of course relativistic at decoupling). Their kinetic energy is negligible, so their energy density is just the rest-mass density:
+== The five consistency checks
 
-$ rho_nu = sum_i m_i thin n_i , $
+How can one be sure that the signal is not a random coincidence, and that it is really the inverse beta decay of reactor antineutrinos? Reines and Cowan performed a series of independent *consistency checks*.
 
-while in the radiative era, when they were relativistic, their density depended on the temperature (and scaled with it).
+*Check 1 — The two triads and the on/off comparison.* The two sub-experiments, triad 1 (counters I–II, target A: water enriched with a cadmium salt, which gives a very high concentration for the capture) and triad 2 (counters II–III, target B), are made of the same components, so they must behave in the same way. One checks that the number of events depends on the reactor status (on vs off), and that the *number of interactions is proportional to the reactor power*.
 
-In the plot of the neutrino spectrum (flux vs energy: Sun, supernova, reactors, ...) the cosmic neutrinos sit at an extremely low energy but with a huge flux, and they are the *only non-relativistic neutrinos*: all the others have an energy much higher than their mass. As we said, there is a clear theoretical prediction for their existence and characteristics, but so far *no detection*: the reason is the extremely low energy, as we shall see. Today we focus on the link between cosmic neutrinos and cosmology: the CMB and its anisotropies, Big Bang nucleosynthesis, and the formation of large-scale structures.
+Then one looks at the *time delay* $Delta t$ between the first (positron) and the second (neutron) signal:
 
-== The energy budget of the Universe
+- For the *background* (reactor off), the two signals are random: the distribution of $Delta t$ is flat, with any difference in time.
+- With the reactor on, the distribution is concentrated around the mean time delay one can *calculate* from the neutron capture cross section on cadmium and the Cd density (of order a few microseconds, 3–5 #sym.mu\s): the neutron thermalises (the "diffusion sphere" around the interaction point) and is captured. The distribution is an *exponential*, $e^(-Delta t slash tau)$, whose time constant $tau$ is the one of the neutron capture process. The same distribution is found in both triads.
 
-Let $Omega_i = rho_i slash rho_c$ be the energy density of a species divided by the *critical energy density* $rho_c$. The critical density separates the scenarios for the evolution of the Universe:
-
-- total density below $rho_c$: expansion forever;
-- above $rho_c$: the expansion stops and the Universe contracts;
-- exactly $rho_c$: the expansion continues but slower and slower.
-
-From today's measurements the total energy density of the Universe is (very close to) the critical one.
+The higher the capture cross section and the Cd density, the shorter the time needed for the neutron to thermalise and be captured.
 
 #corr[
-  Il docente precisa: "from the measurements we have today it looks like the total energy density is exactly the critical one" (Universo piatto). Il valore è $rho_c = 4.75$ keV/cm#super[3] (slide 8), cioè circa 5 protoni per metro cubo ($4.75 "keV" slash 938 "MeV" approx 5 times 10^(-3)$ cm#super[-3]); a lezione "4.75 kilo..." e "five protons per cubic meter".
+  A lezione: "a few nanoseconds, 3 to 5 microseconds": è 3–5 #sym.mu\s. "calcium", "carbure", "campus" → *cadmio* (la slide dice Cd), come già segnalato per la Lezione 5.
 ]
 
-In the plot of $Omega$ vs the scale factor $a$ (from very small values to $a = 1$ today; neutrino decoupling is at $a tilde 10^(-10)$):
+*Check 2 — Is the prompt signal really a positron?* One needs to be sure that the first signal comes from the positron and not from something else (for example gamma rays from the reactor).
 
-- At the beginning, since the temperature is very high, *photons and neutrinos make up essentially all the energy density*: about $60%$ photons and $40%$ neutrinos.
-- With the expansion, the contribution of photons and of relativistic neutrinos decreases, while *massive* matter (baryons and dark matter) grows in relative importance: even when the temperature decreases, the energy of a massive particle stays (its mass).
-- Today a component negligible in the past, *dark energy*, dominates (about $70%$).
+- *Lead plates.* Insert lead plates between the water target (where the IBD occurs) and the counters: the positron annihilation gammas are absorbed. As the lead thickness increases from zero, the signal in the counters decreases accordingly.
+- *Comparison with an artificial positron source.* Remove the water, put a $beta^+$ source between the two counters, and measure the spectrum: it has the *same shape* as the spectrum of the prompt signals with the reactor on. The spectrum measured with the reactor off (background) is *very different* from both.
+- *Efficiency.* An external $beta^+$ source is also the only way to measure the *efficiency* with which the counters detect the positron signal (when an antineutrino produces a positron in the water target, the detector has a given efficiency to see it).
 
-*Photons* are massless: their energy simply goes down with the scale factor. *Neutrinos*, at some point, "see" their mass: they stop decreasing and have a plateau corresponding to their mass. The plot assumes, for illustration, a sum of masses of a few $0.1$ eV. If they were massless they would go down like the photons.
+*Check 3 — Is the delayed signal really neutron capture?*
 
-Today the neutrinos contribute a fraction of order $3 times 10^(-3)$ (about $0.3%$) of the critical density: small compared with matter, and much larger than photons today, but never negligible in the evolution.
+- *Change the Cd concentration.* The delay depends on the density and on the capture cross section. In the graph (events vs time delay) two curves with a *different Cd concentration* (one a factor of two lower) have the same shape but a *factor of two difference in the total number of captured neutrons*: the signal follows the concentration, as it should for neutron capture on Cd.
+- *Time window.* After 2–3 time constants practically all neutrons are captured; looking over a window of about 10 #sym.mu\s, all the neutrons produced by the IBD in the target are absorbed. The spectrum of the delayed events is then compared between reactor on and off: the background spectrum is different, and the excess has the expected energy distribution.
+- *Energy.* A neutron capture on cadmium releases gamma rays for a total energy of about 9 MeV, emitted almost isotropically: on average half reaches one counter and half the other. So the mean energy seen in one counter is about half of the total: about 4–5 MeV, which is exactly where the excess is observed (the mean of the distribution lies at about 4–5 MeV). The excess is *not* distributed at random energies, but as expected for neutron capture.
 
 #corr[
-  A lezione: "neutrinos contribute to about 3 times minus 3": $Omega_nu approx 3 times 10^(-3)$ (0.3%), cioè la fetta della torta nella slide 11. Nella torta: energia oscura 73%, materia oscura 23%, idrogeno ed elio liberi $lt 4%$, stelle 0.5%, neutrini 0.3%, elementi pesanti 0.03% (valori della slide; sono quelli dell'era WMAP: Planck 2018 dà circa 68/27/5%, ma qui seguo la slide).
+  A lezione: "the mean of the distribution ... between 5.4 and 5.2" → circa 4–5 MeV (metà di ~9 MeV). Il valore "9 MeV" (a lezione scritto "9 mE") è per la cattura sul Cd.
 ]
 
-== The absolute neutrino mass
+*Check 4 — Is the target important (free protons)?* They replaced ordinary water in the target with *heavy water*. In heavy water the cross section drops by about one order of magnitude (the lecture says about a factor 1/15), so the antineutrino flux seen by the detector and the signal are reduced accordingly: the interaction occurs on hydrogen.
 
-From oscillations we know *mass differences*, not absolute masses. There are three mass states ($m_1, m_2, m_3$), which do not correspond one-to-one to the three flavour states: each mass state is a mixture of flavours (slide 6, coloured bars). For example $nu_1$ is about $70%$ $nu_e$ and about $15%$ each $nu_mu$ and $nu_tau$, the exact mixture depending on the CP phase; the other states have a different composition.
+*Check 5 — Are the neutrons fast neutrons from the reactor?* Fast neutrons coming from the reactor are stopped by layers of low-$Z$, hydrogen-rich material (water, paraffin — the way Fermi studied slow neutrons in the 1930s). Changing the thickness of the shielding between the reactor and the detector changes the flux of those neutrons, but *the IBD rate does not change*, in either triad.
 
-From oscillations we know that $m_2 > m_1$ and that
-
-$ sqrt(Delta m_"sol"^2) approx 0.01 "eV" , quad sqrt(Delta m_"atm"^2) approx 0.05 "eV" . $
-
-We do *not* know whether the mass ordering is *normal* ($m_3$ the heaviest) or *inverted* ($m_3$ the lightest), and we do not know the *absolute scale*: the lightest mass could be $0$, $0.1$ eV, $0.5$ eV...
-
-The sum of the three masses, $Sigma m_nu = m_1 + m_2 + m_3$, is the parameter relevant for cosmology. Even if the lightest mass is zero:
-
-- *normal ordering*: $m_1 = 0$, $m_2 approx 0.01$ eV, $m_3 approx 0.05$ eV: $Sigma m_nu gt.tilde 0.06$ eV;
-- *inverted ordering*: $Sigma m_nu gt.tilde 0.10$ eV.
+After these five checks they had the proof that what the detector sees is the antineutrino from the reactor: the signal is proportional to the reactor power (in this case a modest power of order megawatts-gigawatts, "not so powerful as those used at that time").
 
 #corr[
-  A lezione "mass differences 0.01 and 0.05 eV": sono $sqrt(Delta m^2)$ (come indicato nella slide 6), non differenze di massa in senso stretto; coincidono con le differenze di massa se il neutrino più leggero ha massa zero. Le due somme minime ($0.06$ e $0.10$ eV) sono quelle della slide. Il grafico di $Sigma m_nu$ in funzione della massa del neutrino più leggero (da $0.001$ a $1$ eV; regime gerarchico a sinistra, degenere a destra) è sulla slide 7.
+  Il controllo 4 nella trascrizione ("water target with a water target... heavy water instead of a ton of water, reduced of 1/15") è ricostruito come acqua pesante vs acqua. Il fattore "1/15" è come detto a lezione. Il controllo 5 è dettagliato in modo confuso ("the area is the shielding, the lower is the flux"): ho riportato il senso.
 ]
 
-*Complementarity.* Experiments like KATRIN (tritium beta decay) measure directly the effective electron-neutrino mass. In cosmology, instead, what is relevant is $Sigma m_nu$. If cosmology gives $Sigma m_nu < 0.1$ eV, the *inverted ordering* can be (indirectly) excluded.
+=== Aftermath
 
-=== $Omega_nu$ and the sum of the masses
-
-Relic neutrinos are a kind of *hot dark matter*: "dark" because they do not interact electromagnetically; "hot" because they were relativistic at decoupling. The measurable parameter in a cosmological model is
-
-$ Omega_nu = rho_nu/rho_c , quad rho_nu = sum_i m_i n_i , quad rho_c = 4.75 "keV/cm"^3 , quad h = H_0/(100 "km s"^(-1) "Mpc"^(-1)) approx 0.67 . $
-
-Derivation of the numerical factor. The neutrinos are shared equally between the three mass states, so $n_i = n_nu slash 3$ for each, with $n_nu = 360$ cm#super[-3]. Then
-
-$ Omega_nu h^2 = (n_nu slash 3) thin sum_i m_i /(rho_c slash h^2) = (120 "cm"^(-3)) / (10.6 "keV cm"^(-3)) sum_i m_i approx (sum_i m_i)/(93.14 "eV") , $
-
-where $rho_c slash h^2 = 4.75 slash 0.45 approx 10.6$ keV/cm#super[3].
-
-#key[
-  $ Omega_nu h^2 = (sum_i m_i)/(93.14 "eV") , quad "i.e." quad Omega_nu approx (sum m_nu)/(41.8 "eV") "for" h = 0.67 . $
-]
+So this was the *first evidence of the neutrino detection*, about 26 years after Pauli's postulate (to solve the anomaly of beta decay), after Fermi's theory. Reines and Cowan sent a *telegram to Pauli* (June 1956); it is said that Pauli, who was at the time at CERN, opened several bottles of champagne. The final paper was published in *1960*, after the checks described above (the figures shown in the slides are taken from it). For this work Reines received, in *1995*, the second Nobel prize of the neutrino sector (Cowan had died in 1974).
 
 #corr[
-  Il calcolo alla lavagna ("the density is the total divided by 3, about 120 centimeters", "$h^2 = 0.67^2 = 0.45$") è riportato nella trascrizione in modo frammentario. Con $n_nu = 360$ cm#super[-3] il numero viene $tilde 88$ eV, con $336$ cm#super[-3] viene $tilde 94$ eV: il valore standard e quello della slide (8) è $93.14$ eV. Dalla formula, $Omega_nu$ vale: $1.4 times 10^(-3)$ per $Sigma m_nu = 0.06$ eV; $2.9 times 10^(-3)$ per $0.12$ eV (il $0.3%$ della torta); $1.2 times 10^(-2)$ per $0.5$ eV; $2.4 times 10^(-2)$ per $1$ eV. A lezione si dice "da $10^(-3)$ fino a $2 times 10^(-3)$": con il massimo $Sigma m_nu = 1$ eV si arriva a $2 times 10^(-2)$ (nella trascrizione probabilmente "2 times 10 to the minus 2").
+  A lezione "20 years later": tra il postulato di Pauli (1930) e la rivelazione (1956) passano 26 anni. "Pauli at that time ... CERN": il docente lo dice così; non l'ho verificato. "second number of runs ... awarded to runs in 1995" → il secondo premio Nobel "neutrino" fu assegnato a Reines nel 1995 (il primo era del 1988: Lederman, Schwartz, Steinberger).
 ]
 
-Since $Sigma m_nu$ is much less than $93$ eV (about $0.1$ eV), the contribution of neutrinos is always small. But the important point is that *changing the sum of the neutrino masses changes the expansion history* of the Universe, because the neutrino contribution depends on the masses. Different cosmological observables are sensitive to this.
+== Principles of neutrino detection
 
-== Neutrino mass from the CMB
+With the Reines–Cowan experiment we have seen the first *reactor* neutrino experiment, based on the use of *liquid scintillator*, which is one of the most used techniques today. In the next two weeks we will discuss different types of neutrino detectors: those used in astrophysics (for example the Nobel-prize-winning ones), and those used at reactors and accelerators, which are interesting for studying in detail the properties of neutrino oscillation.
 
-The CMB is the background of relic photons that were there just after the Big Bang. Because of the expansion they are now in the range of microwaves, at a temperature of $2.73$ K. The best way to measure it, without terrestrial and atmospheric backgrounds, is with *satellites*. The study of the CMB started in the 1960s and the precision has increased enormously. The map shown is from the *Planck* satellite (data release 2018).
+Main techniques:
+
+- *Liquid scintillator*: very good energy resolution (tens of percent in the energy measurement, high enough to study the spectrum);
+- *Radiochemical technique*: the first one used to detect solar neutrinos;
+- *Cherenkov technique*: today the best one for high energies;
+- other, minor methods (tracking, etc.), of which we will discuss some.
+
+We will follow the historical evolution, starting with the radiochemical technique, after a short discussion of the principles that make a neutrino detector possible.
+
+=== What a detector should see, and where
+
+A neutrino detector is designed to catch one or more species of neutrino ($nu_e$, $nu_mu$, $nu_tau$, and possibly the corresponding antiparticles), in a well-defined energy range. The ideal detector would see all species and antispecies: since the flavour changes during the propagation (oscillation), seeing all of them would give the *total flux* independently of the oscillation. But such a detector does not exist, so at the beginning the detector is designed for a given flavour. Measurements can be *direct* or *indirect*: for the cosmological neutrinos we cannot yet see them, but we can infer properties of the relic neutrino spectrum from the cosmic microwave background (discussed in the previous week by my colleague).
 
 #corr[
-  A lezione "Planck, satellite in 2003" e "2.78 Kelvin": la slide dice *Planck 2018*; la temperatura media è $T_gamma = 2.73$ K (2.725 K). La differenza di $tilde 10^(-5)$ rispetto alla media è $tilde 27$ #sym.mu\K ("a quarter of 30 microkelvin").
+  Le slide di cosmologia del collega (*Cosmic ν*, Parte II, "Detection of cosmic ν": proposta di Weinberg del 1962 di catturare il fondo di neutrini cosmici sul trizio) sono quelle a cui il docente rimanda quando dice che per i neutrini cosmologici "non c'è soglia" e che non abbiamo ancora un rivelatore adeguato: non le ho riportate qui.
 ]
 
-The CMB is very homogeneous and isotropic, with only tiny *anisotropies* at the level of $10^(-5)$ (a few tens of microkelvin out of $2.73$ K): in the map, red means a temperature slightly above average and blue slightly below. These anisotropies are a snapshot of the *fluctuations of the density of matter in the early Universe*, and they depend on the parameters of the cosmological model, including $Omega_nu$: so a detailed study of the CMB anisotropies gives information on the sum of the neutrino masses.
+The choices depend on:
 
-*Angular power spectrum.* From the sky map one computes the angular power spectrum (analogy: a Fourier transform, but of an angular distribution instead of a time series): the power as a function of the multipole $ell = 180 degree slash theta$, i.e. of the inverse of the angular scale. The positions and heights of the peaks depend on the density of baryons, dark matter, neutrinos and dark energy. The data (blue points) are well described by the $Lambda$CDM model (red line), which includes baryons, neutrinos, photons, cold dark matter and dark energy, with a few free parameters.
+- *The location.* As for Reines and Cowan, who moved to Savannah River and put the detector *deep underground* (under a thick layer of concrete/soil), the deeper the better, to suppress the background. Underground, under ice or under the sea; near a nuclear plant; at a given distance from an accelerator beam.
+- *The interaction channel.* Reines and Cowan's detector was optimised for the IBD of $overline(nu)_e$: it is not the best for other flavours or other neutrino types.
+- *The available technology at the time.* In the 1950s a liquid scintillator with photomultipliers was the only available technique; later radiochemical and Cherenkov techniques were developed.
+- *The time structure of the flux.* Constant (Sun, which is almost constant over billions of years), *pulsed* (a reactor that can be on or off; a bomb: a few seconds of flux), or *transient* (a supernova: from a few milliseconds up to about 10 seconds), or steady.
 
-From the fit one extracts the energy content of the Universe today: about $73%$ dark energy (related to the *accelerated expansion*; we do not know what it is), about $23%$ dark matter (particles outside the Standard Model, not interacting electromagnetically, "cold": non-relativistic at decoupling), about $4%$ ordinary matter (mostly hydrogen and helium), about $0.5%$ in stars, $0.3%$ in neutrinos (corresponding to $Sigma m_nu approx 0.1$ eV), and a tiny part ($0.03%$) in heavy elements. This is the picture today; in the past it was very different (early: photons and neutrinos dominated). "It's crazy that all the science from Galileo on is to explain this 4%."
+=== Neutrino sources and corresponding techniques
 
-The problem is that the number obtained for $Omega_nu$ comes with uncertainties: for now we only have an *upper limit* on $Sigma m_nu$; the measurement is not yet precise enough, but this is the method.
+#align(center)[
+  #table(
+    columns: (auto, auto, 1fr),
+    align: (left, left, left),
+    inset: 7pt,
+    stroke: 0.5pt + luma(150),
+    table.header([*Source / energy*], [*Flux*], [*Typical technique*]),
+    [Cosmological ($E lt.tilde$ meV)], [highest, but no threshold], [no detector yet (indirect via CMB)],
+    [Sun, supernova, reactor, geoneutrinos ($tilde$ keV – 100 MeV)], [steady (Sun) / transient (SN) / on–off (reactor)], [underground scintillator, radiochemical, small detectors; Cherenkov (water)],
+    [Atmospheric, accelerator, astrophysical (GeV – PeV)], [low], [large Cherenkov detectors in water/ice (gigaton), tracking],
+    [Cosmogenic (highest energies)], [very low], [acoustic, radio, air showers (atmosphere as target): under development],
+  )
+]
 
-== Neutrino mass from the large-scale structures (LSS)
+*Geoneutrinos and reactor.* At very low energy there are the neutrinos from the beta decays of the elements of the uranium chain in the Earth's crust, and those from power plants: here the measurement of the *spectrum* (energy) is also important, and one uses scintillator detectors, or small detectors.
 
-The LSS are the largest observable structures of the Universe, at the scale of Gpc: clusters of galaxies, grouped into superclusters, with filaments and large voids between them (survey: Sloan Digital Sky Survey). Though the Universe is homogeneous on large scales, these structures formed from *small density excesses* in the early Universe, which acted as seeds attracting the surrounding matter by gravity: a nearly uniform distribution evolves into a web of filaments.
+*Accelerators.* For man-made facilities (accelerated particles on a target, producing mesons that decay), there is another technique, dating from the 1980s–1990s but still used today, to measure precisely the *geometry* of a neutrino interaction: high-density target nuclei coupled to a way to track the particles produced after the interaction. Sometimes several techniques are combined.
 
-Neutrinos were relativistic at decoupling and can easily *escape gravitational potentials*: they carry away energy and mass and *suppress the growth of structure*. The more massive they are, the stronger the suppression, with a magnitude proportional to $Omega_nu$. In particular, structures smaller than the *free-streaming scale*
-
-$ d_"FS" tilde 1 "Gpc"/(m_nu slash "meV") $
-
-are erased, while at larger scales nothing changes. So $Omega_nu$ can be estimated from a precise measurement of the LSS, comparing the observations with simulations.
+*Highest energies.* Underground detectors of kiloton size are enough for lower-energy fluxes; for atmospheric and accelerator neutrinos and for astrophysical neutrinos one needs *gigaton* detectors (1 km#super[3] of water or ice, in the deep sea or under the ice): this has been the most successful technique. For the very high-energy cosmogenic component the mass must be even larger, and the only way is to use the *atmosphere* as the target, as for cosmic rays (the atmosphere as a calorimeter): a neutrino interacts in the atmosphere (more target mass than any underground detector) and produces an electron that gives a cascade; or one uses *acoustic* signals (a particle shower produces acoustic noise) or *radio* signals of the secondary high-energy particles. These techniques are under development, and one must still show that the signal can be distinguished from the noise: the lower the flux, the bigger the mass needed.
 
 #corr[
-  La formula di $d_"FS"$ è quella della slide 13 (nel testo: "$d_"FS" tilde 1$ Gpc meV#super[-1]"), non detta a voce. Per $m_nu = 0.1$ eV $= 100$ meV dà $tilde 10$ Mpc.
+  La parte della trascrizione sulle tecniche per le alte energie è molto confusa ("10 to nine GV means 10 to 18 electron volts..."): ho riportato la struttura generale (massa che cresce al diminuire del flusso) senza i limiti di energia, che nella trascrizione sono inconsistenti. Per i neutrini cosmologici, a lezione si dice che esiste "solo un'idea" di rivelazione.
 ]
 
-*Simulations* (slide 14; box of $256$ Mpc): the simulations start from a nearly uniform distribution with small density fluctuations, with massless neutrinos in one case and massive neutrinos in the other (the example uses a sum of masses of about $7$ eV, "very large, we know it is not that large, but you can see the difference"), and then evolve to the present day. The large structures are there in both cases, but with massive neutrinos there are *fewer small-scale structures*, erased by neutrinos that escaped the gravitational potentials. Comparing with real data one finds that the Universe looks closer to the *massless* (or very light) case: this does not mean that the neutrino mass is zero, only that we are not yet at the level of detail needed to measure it with the LSS. Also, to form structures as we see them it is necessary to introduce *cold dark matter*, which deepens the gravitational potentials: so from the LSS we understand, indirectly, the presence of cold dark matter.
+=== The key factors in the design of a detector
+
+*1. Interaction channel.* Neutrinos interact by *neutral current* (NC, only a transfer of momentum and energy to the target) or *charged current* (CC: a neutrino disappears and the corresponding charged lepton appears, or the reverse for antineutrinos). The choice of the channel, e.g. the IBD, fixes the *cross section* (typically at the $10^(-43)$–$10^(-44)$ cm#super[2] level, but one can change it by orders of magnitude by choosing the target) and the *observables* (products).
+
+At the same energy, the ratio between the NC and the CC cross sections is of order $1/5$ to $1/4$: one is more sensitive to the CC process. But the NC cross section is the *same for all flavours*, so seeing the NC component (which is flavour-blind) gives the total flux independently of the oscillation; the CC component depends on the flavour and on the technology of the detector.
+
+*2. Properties of the flux.* The typical energy (from $tilde$ keV to PeV; given the energy, one knows the cross section), whether the flux is steady or fast, and the *oscillation effects*: today we know that for a precise measurement of the flux and of the spectrum a fraction (of order 50–70% depending on the energy, as stated in the lecture) of the original flux can be lost by oscillation, and this must be taken into account in the proposal of a new detector.
+
+*3. Energy threshold.* For the IBD there is a *threshold*: it is possible only if $E_(overline(nu)_e) gt.eq 1.8$ MeV (the antineutrino must at least compensate the mass difference between the proton and the neutron plus positron). With *elastic scattering* on electrons ($nu + e^- -> nu + e^-$, which occurs by neutral current for all flavours) there is *no threshold*, so one can measure the whole spectrum, if the sensitivity of the detector is good enough to see the change in the electron energy spectrum.
 
 #corr[
-  A lezione "with the massless neutrino... while with a massless neutrino" (due volte "massless"): la seconda è "massive". La simulazione usa una somma di masse molto grande per rendere visibile l'effetto.
+  A lezione la soglia è scritta "1.3 kV" e "1.8 dB" (→ 1.3 MeV è la differenza di massa neutrone–protone; la soglia dell'IBD è 1.8 MeV, come nella Lezione 1 e 5). Anche per i neutrini cosmologici "non c'è soglia" (come per lo scattering elastico).
 ]
 
-== Current cosmological limits
-
-Current constraints are very stringent, and are dominated by the Planck 2018 data:
-
-$ sum m_nu < 0.12 "eV" . $
-
-This is more stringent than the limit from direct measurements such as KATRIN, $sum m_nu < 2.4$ eV (three times the single-neutrino limit $0.8$ eV). It may be that the first measurement of $Sigma m_nu$ will come from cosmology, from the CMB or the LSS. We are very close to the value required by the inverted ordering ($0.1$ eV); if the limit goes below $0.1$ eV, the inverted hierarchy can be indirectly excluded.
-
-*Disclaimer.* Cosmology only constrains $Omega_nu$ (the contribution to the total energy density), not directly the masses; in the context of a given model (for example $Lambda$CDM) there is a direct link between $Omega_nu$ and $Sigma m_nu$, so these limits are *model dependent*.
+*4. Target mass.* The cross section is tiny, so the larger the mass the better; one can also use very *dense* materials to keep the detector small. Low-density targets (water, air) need very big detectors. For a *natural* detector (ice, sea) the target mass is already there; for a scintillator detector one must build an apparatus to contain it, so the achievable mass is smaller. At the beginning Reines and Cowan used about one ton (even less: 300 litres), then went to a detector three times bigger.
 
 #corr[
-  A lezione "the sum of the three neutrino masses... less than 2.4" → il limite di KATRIN è $m_nu < 0.8$ eV (90% CL) per singolo neutrino, quindi $Sigma m_nu < 2.4$ eV (come da slide 15). Per le versioni più recenti dei limiti cosmologici e di KATRIN (dopo il 2018 e il 2021) controlla con il docente: le slide riportano i valori del 2018.
+  Nella trascrizione le masse sono "one tons ... 300 liters ... one tons to four tons": non coerenti. Ho riportato "circa una tonnellata, anche meno (300 l), poi un fattore ~3 più grande", come detto, in accordo con la Lezione 5 (~1400 l).
 ]
 
-== Effective number of neutrino species, $N_"eff"$
+*5. Backgrounds and shielding.* Typical noise sources are:
 
-How many neutrino families are there? Today we assume three (with their antiparticles), as for the charged leptons ($e$, $mu$, $tau$), and in every measurement we always find three families of leptons: but it is not written anywhere. Maybe there are four, five, six families and we have not seen the others yet.
+- *intrinsic noise of the detector*: the photomultiplier glass contains potassium, hence #super[40]K, whose decay gives gamma signals that mimic the positron annihilation or the neutron capture: one must choose low-radioactivity materials;
+- *cosmic muons*: go deep underground, under the ice or the water; the greater the depth, the lower the flux, but the higher the energy of the surviving muons (the slant-depth distribution);
+- *local radioactivity* of the rock (uranium chain in the crust: neutrons and gammas, which can mimic the signal) and of the detector's surroundings;
+- *reactor background*.
 
-Cosmology offers a way to measure this number: the *radiation energy density* in the early Universe. After the $e^+ e^-$ annihilation, the relativistic particles are essentially photons and neutrinos (protons, neutrons and electrons are a negligible part). The effective number of relativistic degrees of freedom is
+*Passive shielding*: go deep underground or under ice, put shields around the detector (e.g. Reines and Cowan placed the detector deep under about ten metres of concrete). *Active shielding*: use the detector itself, or some of its components, to discriminate good signals from the background (for example the three counters of Reines and Cowan to reject cosmic-muon events).
 
-$ g_* = g_gamma + 7/8 thin g_nu (T_nu/T_gamma)^4 , quad g_gamma = 2 , $
+*6. Signal to noise.* One needs at least $S slash N approx 1$; below it the fluctuation of the noise is larger than the signal and the detector cannot work. Reines and Cowan reached a ratio of about *4*.
 
-where the factor $7 slash 8$ is for fermions, $g_nu = 2 N_nu$ (neutrino and antineutrino for each of the $N_nu$ families: "three families × particle and antiparticle = six"), and $T_nu slash T_gamma = (4 slash 11)^(1 slash 3)$. Calling $N_"eff"$ the (a priori unknown) number of neutrino species, the radiation density is
+*7. Cost.* Funding is never infinite: one has to do the best with the available technology.
 
-#key[
-  $ rho_r = rho_gamma (1 + 7/8 (4/11)^(4/3) N_"eff") . $
-]
+=== Sensor performance: linearity and energy resolution
 
-$N_"eff"$ counts the number of species of neutrinos *even if sterile*: sterile neutrinos, which do not interact weakly, contribute anyway to the energy density. The Standard Model prediction is
+The performance of the detector depends on the performance of the sensor. It is fundamental that the detector is *linear*: whatever the process producing light (ionisation, scintillation), the total light should be as linear as possible with the energy released. And the *energy resolution* $sigma_E slash E$ should be as small as possible: then the energy of the neutrino can be reconstructed accurately.
 
-$ N_"eff"^"SM" = 3.044(1) , $
+Typical values (as stated in the lecture):
 
-not exactly 3 because the decoupling is not instantaneous: when the electrons become non-relativistic, some entropy is transferred to photons and (slightly) to neutrinos.
+- *Germanium* detector: about $0.1%$ at 1 MeV (the lines of the contamination elements can be resolved);
+- *Iodine* (NaI) crystals: about $10%$ — about a factor 100 worse than germanium; both are small detectors, used for precise measurements of energy release in small target masses;
+- *Liquid scintillator*: about $15$–$20%$ at 1 MeV.
 
-A larger $N_"eff"$ means a larger radiation density; the value affects different aspects of cosmology.
+For a liquid scintillator the resolution has two components: a *statistical* one, due to the number of collected photons $N_gamma$, which is proportional to the energy $E$ deposited, with fluctuations $sqrt(N_gamma)$, so $sigma_E slash E prop 1 slash sqrt(E)$; and a *constant* term due to systematic effects:
 
-=== $N_"eff"$ from Big Bang nucleosynthesis (BBN)
+$ sigma_E/E = a ⊕ b/sqrt(E) . $
 
-In the Universe today the baryonic matter is about $75%$ hydrogen and $25%$ helium-4 (in mass). The stars burn hydrogen into helium, but the helium they would have produced is much less than $25%$: a large fraction of the helium must have been produced in the *early Universe*, at a temperature of about $0.1$ MeV ($10^9$ K), when protons and neutrons could fuse into ${}^4"He"$, ${}^3"He"$, deuterium D (and a little #super[7]Li). This is *Big Bang nucleosynthesis*; the later nucleosynthesis in stars produced the heavier elements.
-
-The exact abundances depend on the *baryon density* $Omega_b$: higher baryon density gives more ${}^4"He"$ and *less deuterium* (slide 19; the CMB fixes $Omega_b h^2$, vertical band). But it is not the full story: neutrinos matter in two ways.
-
-+ *Neutron–proton conversion.* In the early Universe $nu_e$ and $overline(nu)_e$ interact with neutrons and protons through charged current,
-  $ nu_e + n -> p + e^- , quad overline(nu)_e + p -> n + e^+ , $
-  changing the neutron-to-proton ratio. The helium abundance depends on this ratio, since protons and neutrons are the building blocks of ${}^4"He"$.
-+ *Expansion rate.* Neutrinos, being a large component of the energy density at early times, contribute to the expansion rate $H prop sqrt(rho)$. The higher $H$ is, the larger the helium production. With more species, $H$ is larger.
+At high energy the resolution is better (about 10–15%, with typical PMTs); at very low energy the number of photons is small and the resolution is worse. For *reactor neutrinos* ($0$–$10$ MeV) the energy measurement of a scintillator detector is accurate; for *supernova neutrinos* (up to 100 MeV) it is reasonable.
 
 #corr[
-  Nella slide 20 la seconda reazione è scritta "$nu_e + p -> n + e^+$": è l'antineutrino $overline(nu)_e$ (conservazione del numero leptonico, come nella Lezione 3). A lezione "helium-3 and helium-4 and helium" → ${}^3"He"$, ${}^4"He"$ e deuterio.
+  Nella trascrizione "from 0.1% at 1 mp scale to 10%" (→ 0.1% a 1 MeV per il germanio) e "iodine detector" (→ NaI); "15–20% of 10V" → 15–20% a 1 MeV. La notazione $⊕$ (somma in quadratura) è aggiunta mia, come nella Lezione 4.
 ]
 
-In the plot of the helium fraction $Y_p$ vs the baryon density, for $N_"eff" = 3, 3.2, 3.4$, at fixed $Omega_b$ the helium production increases with $N_"eff"$ ($Y_p$ of order $24$–$25%$). Comparing the predictions with the measured primordial helium (not an easy measurement, with uncertainties) one finds
+=== Direction, efficiency, timing
 
-$ N_"eff"^"BBN" = 2.86 plus.minus 0.28 quad "(Pisanti et al. 2011)" , $
-
-compatible with three (a $10%$ uncertainty); a fourth family would give much more ${}^4"He"$.
+- *Direction.* In the IBD, the positron and the neutron are emitted *isotropically*: there is no information on the direction of the incoming neutrino. For *CC* processes on nuclei, the produced charged lepton ($e^+$, $e^-$) keeps the direction of the incoming neutrino; the same for *elastic scattering on electrons* (Cherenkov detectors): the angular resolution is moderate (of order tens of degrees at low energy) and improves at high energy (GeV–PeV), where the direction of the lepton is strongly correlated with that of the neutrino.
+- *Efficiency.* One must know the detection efficiency (e.g. by simulation, and as in Reines and Cowan with an external source): it is the only way to go from the number of detected events to the real neutrino flux.
+- *Timing.* A very good *time resolution* (PMTs coupled to a GPS) allows one to make the light curve of a transient source such as a supernova. In 1987 the resolution was good but not as precise as today.
 
 #corr[
-  A lezione "2.6 plus minus 0.28": la slide 21 riporta $2.86 plus.minus 0.28$ (Pisanti et al., 2011), compatibile con 3. È un risultato "un po' vecchio", come detto dal docente.
+  A lezione: "a moderate dependence of the angular resolution... of the order of tens of percent, 20, 30, 40 percent": evidentemente si intende gradi (20–40°), non percentuale; ho scritto "decine di gradi" (da verificare).
 ]
 
-=== $N_"eff"$ from the CMB
+== Example: a detector for supernova neutrinos
 
-Changing $N_"eff"$ modifies the *shape of the CMB angular power spectrum*, in particular at high $ell$ (small angular scales; slide 22: $N_"eff" = 1$ as the SM value, then $0.5$, $1$, $1.5$, $2$ more). Fitting the most precise CMB measurement, everything is consistent with three families, with no details requiring more. The Planck satellite with BAO finds
+Let us put all these factors together and ask what makes a *good detector for neutrinos from a supernova*.
 
-$ N_"eff"^"CMB" = 2.99 plus.minus 0.17 quad "(Planck 2018 + BAO)" . $
+*Distance and mass.* A supernova at $10$ kpc is at the Galactic centre: the Sun is at about $8.5$ kpc from the Galactic centre, and the typical radius of the Galaxy is of order $10$ kpc. To see a supernova anywhere in the Galaxy, up to about $20$ kpc, the detector must be sensitive enough, because the signal falls with the inverse square of the distance: from $10$ to $20$ kpc the signal is reduced by a factor *4*. A detector made of water or liquid scintillator (similar density) collects of order *hundreds of events at $10$ kpc per kiloton*:
+
+$ N_"events" approx 100 thin (M/(1 "kt")) (10 "kpc"/d)^2 . $
+
+(The lecture quotes "hundreds of events"; the "100 per kt" scaling is as stated.) A hundred events is a number large enough to have a reasonable signal-to-noise ratio, so the minimum mass of an underground liquid scintillator or water detector should be *at least one kiloton*; the larger the mass, the better the resolution and the higher the number of events collected, in particular if the events are time-tagged (the light curve).
 
 #corr[
-  A lezione "2.99 plus minus 0 per second" (illeggibile): il valore corretto dalla slide 23 è $2.99 plus.minus 0.17$ (Planck 2018 + BAO). Nel testo della slide 22 non è riportato il valore di riferimento delle variazioni ($0.5$, $1$, $1.5$, $2$ nel grafico): li ho riferiti come "variazioni di $N_"eff"$ rispetto al valore standard".
+  A lezione "Sagittarius Arma": il Sole si trova nel braccio (spur) di Orione, a circa 8.2–8.5 kpc dal centro; non ho modificato il valore di 8.5 kpc ma segnalo il nome del braccio (da verificare). "hundreds of collective events at 10 kiloparsec per each ton of kiloton mass": ho scritto "centinaia di eventi per kilotone a 10 kpc"; la formula $N approx 100 (M slash 1 "kt")(10 "kpc" slash d)^2$ è mia, con "100" preso dalla frase sul numero minimo di eventi.
 ]
 
-*Conclusions* (slide 23):
-
-+ The measured values are in good agreement with the SM prediction $3.044$. This provides *indirect evidence for the presence of the C$nu$B*: the values are not 4 or 5, but also not 0: there are neutrinos in the Universe from the early times, which affected the CMB and BBN.
-+ $N_"eff"$ is sensitive to *all light relic particles*, so it is *complementary* to the number of neutrino species measured via the $Z^0$ decay width (shown in Lecture 3, $N_nu = 2.99 plus.minus 0.01$): the $Z^0$ measurement counts only the *active* species (which interact weakly: otherwise they would not appear in the decay), while the cosmological one is also sensitive to possible *sterile* neutrinos, which do not interact weakly and affect the Universe only through gravity (energy density).
-+ There is no evidence for non-standard physics from the cosmological data.
-
-== Why cosmic neutrinos are relevant
-
-(Summary, slides 24–25.)
-
-- The C$nu$B is a *precise prediction* of the standard model of cosmology (characteristics in energy and abundance).
-- It is a relic from the very early Universe: neutrino decoupling happened way before photon decoupling ($tilde 1$ s vs $380$ ky).
-- Cosmic neutrinos are directly related to *BBN* (formation of ${}^4"He"$, ${}^3"He"$, D).
-- *Stability test on very long times*: they have been around since the beginning of the Universe, so they can test the stability of the neutrino (we do not expect neutrino decay, but we never know).
-- *Search for sterile neutrinos* (neutrinos that do not interact weakly).
-- They are *non-relativistic*, so it is possible to discriminate whether the neutrino is a *Dirac* or a *Majorana* particle (see below).
-
-== Detection of the cosmic neutrino background
-
-Detection is *extremely challenging*, because the energy is only $tilde 10^(-4)$ eV. For example, the inverse beta decay $nu_e + p -> n + e^+$, used in so many experiments, has a threshold of $1.8$ MeV, much higher than the energy of the cosmic neutrinos: it cannot be used.
-
-*Weinberg's proposal (1962).* Detect the C$nu$B through the *capture on beta-decaying nuclei*, a process with *no energy threshold*. The best candidate target is *tritium*:
-
-$ nu_e + ""^3 "H" -> ""^3 "He" + e^- . $
-
-All flavours are in the C$nu$B, so also electron neutrinos. The capture has no energy threshold, so it works even at very low energies.
+*Time and energy.* In the gravitational stellar collapse, the neutrino emission is well confined in time: a peak of the flux in the first few milliseconds, then a long-lived tail of up to about $10$ s due to the thermal emission of the proto-neutron star. The energy distribution extends from about $2$ MeV up to $100$ MeV, with mean values $10$–$20$ MeV.
 
 #corr[
-  A lezione "Stephen Wander" → Steven Weinberg. "capture on the nuclear ghost beta" → cattura su nuclei beta-decadenti. Il progetto sperimentale di questo tipo (che il docente non nomina) è PTOLEMY: è un'aggiunta mia, da verificare.
+  A lezione: "a few milliseconds ... at 200 seconds": la durata dell'emissione è dell'ordine di 10 s (come detto altrove nella trascrizione: "from few milliseconds up to 10 seconds"); "200" è probabilmente un errore di trascrizione.
 ]
 
-*Energy balance.* The neutrino is non-relativistic, so its energy is just its mass; the tritium is at rest, and so is the resulting #super[3]He nucleus (the recoil energy is negligible). Then
+*Desired properties of the detector:*
 
-$ m_nu + m_T = m_(""^3"He") + m_e + K_e quad ==> quad K_e = (m_T - m_(""^3"He") - m_e) + m_nu = Q + m_nu , $
++ A *low energy threshold* and a *good energy resolution*: with the IBD the threshold is $1.8$ MeV, so one cuts only a small part of the spectrum. A better resolution allows one to go back to the energy of the neutrino, and thus to see spectral features: the faster the oscillation in energy, the better the information that can be extracted about the oscillation in the spectrum.
++ *Direction*: the IBD gives *no direction* (isotropic emission); a detector based only on this channel can measure the flux over time and the spectrum, but cannot point to the source. With *elastic scattering on electrons* (Cherenkov detector) there is a moderate correlation with the direction of the neutrino: even a modest pointing is useful. Optical supernovae are rare in the Galaxy because of dust: one may see the neutrino signal without seeing the optical one. A neutrino detector with direction information tells the astronomers where to point the telescope.
++ A very good *time resolution* (PMT plus GPS), to reconstruct the light curve.
++ A *very low background*.
++ *Different types of detectors*, sensitive to different flavours, and the ability to separate the CC from the NC component: the NC component (same cross section for every flavour) gives the sum over all flavours.
++ A *duty cycle* of nearly 100% (always on): the rate of galactic supernovae is of order *1 per 20–30 years* (up to one per hundred), so a detector must run for tens of years without gaps.
 
-with the constant $Q = 18.6$ keV (the $Q$-value of the tritium beta decay). One measures the *kinetic energy of the electron*: it should be a *line* at $18.6 "keV" + m_nu$. In a real measurement the line is a Gaussian peak with the width given by the energy resolution.
-
-At the same time the tritium decays by beta decay, $""^3"H" -> ""^3"He" + e^- + overline(nu)_e$: these electrons have a continuous spectrum with the endpoint at $Q - m_nu$, and are the *background* of the measurement. The signal is a peak at
-
-$ K_e^"peak" - K_e^"endpoint" = (Q + m_nu) - (Q - m_nu) = 2 m_nu $
-
-above the beta endpoint (slide 27). Since $m_nu$ is of order $0.1$ eV, one needs an *energy resolution of order $0.1$ eV* on electrons of $18.6$ keV. If sterile neutrinos exist, there would be other peaks, at different mass values.
-
-*Figure (slide 31).* Two cases: resolution $Delta = 0.2$ eV and $Delta = 0.1$ eV, for $m_nu = 0.1, 0.2, 0.3$ eV. With $0.2$ eV the neutrino peak almost disappears below the beta-decay tail; with $0.1$ eV the peak can be separated, in particular for larger masses (a larger mass gives a larger separation between the beta decay and the capture). The key factor is the energy resolution.
+In 1987 the only supernova seen with neutrinos so far (SN 1987A) was not in the Milky Way, but in the Large Magellanic Cloud, at about $50$ kpc. Since then, with many detectors always on, we have not seen any galactic supernova — more than 40 years, consistent with the average rate, given the quantum statistics (a random process). A galactic supernova would be even nearer than $10$ kpc, and the number of events would increase accordingly.
 
 #corr[
-  A lezione la descrizione dell'equilibrio energetico è confusa ("mass minus mass $U_3$ minus mass electron"). Ho scritto il bilancio: $K_e = Q + m_nu$, con il fondo che termina a $Q - m_nu$, da cui la separazione $2 m_nu$ della slide 27. Nel testo del docente "the energy of the neutrino... so low compared to the mass that we can neglect" è il motivo per cui si trascura l'energia cinetica del neutrino.
+  A lezione: "1 over 20, 1 over 30, 1 per hundred years": frequenza per galassia tra ~1/20 e ~1/100 anni ("1 per hundred years" nella trascrizione). Il periodo senza supernove galattiche è "more than 40 years" (dal 1987 ad oggi, 2026, circa 39 anni). "Large Atlantic Cloud" → Large Magellanic Cloud.
 ]
 
-=== The rate: Dirac versus Majorana
+== The Sun as a neutrino source
 
-For non-relativistic neutrinos, the capture rate is
+By the end of the 1950s the technology of the liquid scintillator and the experience of Reines and Cowan allowed one to see moderate fluxes from reactors, and it was clear that a huge flux of neutrinos must be produced by thermonuclear fusion in the Sun. The fusion of four protons into a helium nucleus releases about $26$ MeV, and electron neutrinos are emitted in the process:
 
-$ R = sigma (n_(nu,"LH") + n_(nu,"RH")) N_T , quad sigma = 4 times 10^(-45) "cm"^2 , quad n_nu tilde 60 "cm"^(-3) "per species," $
+$ 4 p -> ""^4 "He" + 2 e^+ + 2 nu_e + 26.7 "MeV". $
 
-where $N_T$ is the number of tritium nuclei in the target, LH = left-helical and RH = right-helical (since the neutrinos are non-relativistic, both helicities can interact: left-helical means the spin is antiparallel to the momentum, right-helical parallel).
-
-- *Dirac*: all neutrinos are left-helical ($n_"LH" = n_nu$, $n_"RH" = 0$), the right-helical ones are the sterile partners and do not interact: $R_D = sigma n_nu N_T$.
-- *Majorana*: both helicity states are present and both can interact via charged current: $n_"LH" = n_"RH" = n_nu$, so $R_M = 2 sigma n_nu N_T$.
-
-#key[
-  $ R_M = 2 R_D . $
-]
-
-The difference can be seen only because these neutrinos are *non-relativistic*: for relativistic neutrinos (e.g. from the Sun) there is no difference, since only the left-handed component interacts, even for a Majorana particle.
-
-*Numbers.* A realistic target is *$100$ g of tritium* (a gas, which could be deposited on a graphene substrate; it is a very small amount). The number of nuclei is $N_T = (100 slash 3) times 6 times 10^(23) approx 2 times 10^(25)$, and one obtains (slide 30)
-
-$ R_M approx 8 "/year" , quad R_D approx 4 "/year" . $
-
-So less than $10$ interactions per year are expected: the number is small and subject to statistical fluctuations (e.g. you expect $8$ and see $6$ or $5$), but the aim is to detect it with a statistically significant signal. The key factor of the experiment is the *energy resolution*, to separate the neutrino peak from the beta-decay background.
+The *solar standard model* (the plot shown is the Bahcall model, 2004, but it was known in a similar form in the 1960s) correlates the total power of the Sun (almost constant, so the rate of the fusion processes is almost constant) with the number of neutrinos emitted: about $10^(12)$ neutrinos per cm#super[2] per second at the Earth. The spectrum shows the different components, from a few hundred keV up to about $20$ MeV: some neutrinos are emitted in *two-body decays* (monoenergetic lines), others with a continuous spectrum. The biggest flux belongs to the first reaction of the pp chain (production of the alpha particle), with a differential flux of order $10^(10)$ (in the plot). The components with higher energy have the lowest flux and the largest systematic uncertainties; but the higher the energy, the easier they are to detect.
 
 #corr[
-  La formula $R = sigma (n_"LH" + n_"RH") N_T$ della slide 28 ha le dimensioni giuste se $sigma$ è inteso come $sigma v slash c$ ($tilde 4 times 10^(-45)$ cm#super[2]) e si moltiplica per $c$: $R_D = 4 times 10^(-45) "cm"^2 times 3 times 10^(10) "cm/s" times 60 "cm"^(-3) times 2 times 10^(25) approx 1.4 times 10^(-7)$ s#super[-1] $approx 4.5$/anno, in accordo con le slide. "10 to the minus 4 to 5" nella trascrizione è $10^(-45)$ cm#super[2]. Nella trascrizione il fattore $n_nu approx 60$ cm#super[-3] è detto "60 per cubic centimeter" (per specie).
+  A lezione "10 to 12 neutrino per centimeter square": $10^(12)$ (come nella Lezione 1). Come già osservato nella Lezione 1, il valore comunemente citato per il flusso totale è circa $6 times 10^(10)$ cm#super[-2] s#super[-1]. Un controllo rapido: con $L_(⊙) = 3.8 times 10^(26)$ W $= 2.4 times 10^(39)$ MeV/s, il numero di reazioni è $L slash 26.7 "MeV" approx 9 times 10^(37)$ s#super[-1], con 2 neutrini ciascuna, e dividendo per $4 pi d^2$ con $d = 1.5 times 10^(13)$ cm si ottiene $approx 6 times 10^(10)$ cm#super[-2] s#super[-1]. "26 mD" → 26 MeV; "Baal model" → modello di Bahcall.
 ]
 
-The experiment does not exist yet: there are projects, still in the development phase ("a blind phase", i.e. R&D), but the physics is well defined and the challenges are *technological*. It is a bit like the story of *gravitational waves*: a clear prediction by Einstein's theory in the 1920s, detected only a few years ago because of the technological difficulty; now it is routine. Here it could be a similar story: a clear prediction, and the need to face the challenge of obtaining a resolution of $0.1$ eV with enough target mass.
+== The radiochemical technique (start)
+
+The idea to see solar neutrinos was already there in the 1950s, and Raymond Davis made it possible in the 1960s with a detector sensitive to this component: the *radiochemical technique*. It is based on two reactions, which are "*inverse beta decays*" induced by electron neutrinos on a nucleus, which turns a neutron into a proton (an element with $Z$ becomes an element with $Z + 1$), with the emission of an electron:
+
+$ nu_e + ""^37 "Cl" -> ""^37 "Ar" + e^- , quad quad nu_e + ""^71 "Ga" -> ""^71 "Ge" + e^- . $
+
+In the experiment with Reines and Cowan the antineutrino was captured by a proton (producing a positron and a neutron). Here it is the same type of process, but induced by a neutrino on a nucleus. The produced electron has a very small energy and cannot be seen. What is detected instead are the *radioactive atoms produced* ($""^37 "Ar"$ or $""^71 "Ge"$), counted through their decay (electron capture) after chemical extraction.
 
 #corr[
-  A lezione "the 1920s" per la previsione delle onde gravitazionali di Einstein (1916–1918, la rivelazione è del 2015): è come detto dal docente. La parte finale della trascrizione è molto frammentaria ("It's an interesting topic we can on the next. OK, so we must conclude the past few minutes") e non contiene altro contenuto.
+  A lezione i nuclei sono "Argo 37" e "German 27" (con "the chlorine or the gallium" come bersagli): sono ^{37}Cl → ^{37}Ar e ^{71}Ga → ^{71}Ge ("27" è un errore di trascrizione; "Rheumann Deppis" = Raymond Davis). La spiegazione si interrompe nella trascrizione ("But we will discuss next, probably"): il resto sarà trattato nella lezione successiva.
 ]
 
 #v(1cm)
