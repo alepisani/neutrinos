@@ -38,4 +38,13 @@
 #include "lezione_10.typ" // vigorito 8
 // lezione 11 - vigorito 9 (lezione che c'era sciopero, per ora non abbiamo niente) 
 #include "lezione_12.typ" // vigorito 10
+#include "lezione_13.typ" // vigorito 11
+#include "lezione_14.typ" // vigorito 12
+#include "lezione_15.typ" // vigorito 13    //cambia slide 
+#include "lezione_16.typ" // vigorito 14    //cambia slide
+#include "lezione_17.typ" // molinario 3 
+#include "lezione_18.typ" // molinario 4 
+#include "lezione_19.typ" // molinario 5
+// #include "lezione_20.typ" // molinario 6 // rec da repurare somehow
+#include "lezione_21.typ" // molinario 7 
                 
