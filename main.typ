@@ -47,4 +47,8 @@
 #include "lezione_19.typ" // molinario 5
 // #include "lezione_20.typ" // molinario 6 // rec da repurare somehow
 #include "lezione_21.typ" // molinario 7 
+#include "lezione_22.typ" // vigorito 15
+#include "lezione_23.typ" // vigorito 16
+#include "lezione_24.typ" // vigorito 17
+
                 
